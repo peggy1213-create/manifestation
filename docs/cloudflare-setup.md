@@ -50,6 +50,11 @@ mean a missed field cannot break the deploy.
 The `name` in `wrangler.jsonc` must match the Worker the import created, or
 `wrangler deploy` quietly creates a second, unconnected Worker.
 
+Non-production branches are deployed with `npx wrangler preview`, not
+`wrangler deploy`. That command refuses to run unless the config has a
+`previews` block, so `wrangler.jsonc` carries an empty one. Without it every
+branch build fails and no preview URL is ever posted on the pull request.
+
 ## Turn on branch and PR previews
 
 After the first production deploy, in the Worker's own page:

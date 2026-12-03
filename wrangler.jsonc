@@ -12,6 +12,11 @@
     "command": "pnpm build",
   },
 
+  // Required by `wrangler preview`, which is what Workers Builds runs for every
+  // non-production branch to publish its preview URL. The block may be empty:
+  // assets and compatibility settings stay at the top level.
+  "previews": {},
+
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page",
