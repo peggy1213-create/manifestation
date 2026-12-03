@@ -42,7 +42,6 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "@swc/core",
       "esbuild",
       "workerd"
     ]
