@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Clear Path",
-    "description": "Write down a wish, plan for what gets in the way, and practise it a little each day."
+    "description": "Write down a wish, plan for what gets in the way, and practise it a little each day.",
+    "notReady": "This part isn't built yet."
   },
   "nav": {
     "label": "Main navigation",

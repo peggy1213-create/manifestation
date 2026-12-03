@@ -7,6 +7,7 @@ export default async function Jars({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   if (isLocale(locale)) setRequestLocale(locale);
   const t = await getTranslations('jars');
+  const tApp = await getTranslations('app');
 
   return (
     <div className="flex flex-col gap-6">
@@ -18,7 +19,8 @@ export default async function Jars({ params }: { params: Promise<{ locale: strin
       <EmptyState
         title={t('emptyTitle')}
         body={t('emptyBody')}
-        action={<Button>{t('emptyAction')}</Button>}
+        action={<Button disabled>{t('emptyAction')}</Button>}
+        note={tApp('notReady')}
       />
     </div>
   );

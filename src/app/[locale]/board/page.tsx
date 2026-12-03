@@ -7,6 +7,7 @@ export default async function Board({ params }: { params: Promise<{ locale: stri
   const { locale } = await params;
   if (isLocale(locale)) setRequestLocale(locale);
   const t = await getTranslations('board');
+  const tApp = await getTranslations('app');
 
   return (
     <div className="flex flex-col gap-6">
@@ -19,7 +20,8 @@ export default async function Board({ params }: { params: Promise<{ locale: stri
         <EmptyState
           title={t('emptyTitle')}
           body={t('emptyBody')}
-          action={<Button>{t('emptyAction')}</Button>}
+          action={<Button disabled>{t('emptyAction')}</Button>}
+          note={tApp('notReady')}
         />
       </GraphPaper>
     </div>
