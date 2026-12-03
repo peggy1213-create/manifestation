@@ -1,19 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Inter, Noto_Sans_TC } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
-import { LanguageSwitcher } from '@/components/language-switcher';
+import { AppShell } from '@/components/shell/app-shell';
 import { ViewerTimeZone } from '@/components/viewer-time-zone';
 import { isLocale, locales } from '@/i18n/routing';
 import '../globals.css';
 
-const notoSansTC = Noto_Sans_TC({
-  variable: '--font-noto-sans-tc',
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  display: 'swap',
-});
+// Noto Sans TC is self-hosted from public/fonts instead: next/font can fetch
+// only its Latin slice, which left every Chinese character to the device's own
+// sans. See scripts/fetch-fonts.mjs and src/app/fonts.css.
 
 const inter = Inter({
   variable: '--font-inter',
@@ -54,12 +51,14 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
-      <body className={`${notoSansTC.variable} ${inter.variable} font-sans antialiased`}>
+    // next/font's variable goes on <html>, not <body>: the font stacks in
+    // globals.css are declared on :root, and a custom property resolves against
+    // the element it is declared on. On <body> it would be invisible to them.
+    <html lang={locale} className={inter.variable}>
+      <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
           <ViewerTimeZone locale={locale}>
-            {children}
-            <LanguageSwitcher current={locale} />
+            <AppShell locale={locale}>{children}</AppShell>
           </ViewerTimeZone>
         </NextIntlClientProvider>
       </body>

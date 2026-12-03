@@ -1,17 +1,26 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Button, EmptyState } from '@/components/ui';
 import { isLocale } from '@/i18n/routing';
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+/** 今天 — the page someone opens most days. */
+export default async function Today({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (isLocale(locale)) setRequestLocale(locale);
-  const t = await getTranslations('placeholder');
+  const t = await getTranslations('today');
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-3xl font-bold sm:text-4xl">
-        <span className="highlight-honey">{t('headline')}</span>
-      </h1>
-      <p className="text-ink/80 text-base">{t('note')}</p>
-    </main>
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="text-terracotta text-3xl font-bold">{t('title')}</h1>
+        <p className="text-ink/70 mt-1">{t('lead')}</p>
+      </div>
+
+      {/* Nothing is stored yet in this build, so every tab starts here. */}
+      <EmptyState
+        title={t('emptyTitle')}
+        body={t('emptyBody')}
+        action={<Button>{t('emptyAction')}</Button>}
+      />
+    </div>
   );
 }

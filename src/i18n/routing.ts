@@ -30,3 +30,18 @@ export function matchLocale(preferred: readonly string[]): Locale {
   }
   return defaultLocale;
 }
+
+/**
+ * The same page in another locale: `/zh-TW/board/` -> `/en/board/`.
+ *
+ * The switcher used to send every reader to the locale's home page, which lost
+ * their place as soon as they were anywhere but the first page. Trailing
+ * slashes are on (`trailingSlash: true` in next.config.ts), so the result
+ * carries one.
+ */
+export function localePath(pathname: string, locale: Locale): string {
+  const segments = pathname.split('/').filter(Boolean);
+  if (segments.length > 0 && isLocale(segments[0])) segments[0] = locale;
+  else segments.unshift(locale);
+  return `/${segments.join('/')}/`;
+}

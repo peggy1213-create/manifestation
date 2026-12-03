@@ -3,12 +3,119 @@
     "name": "Clear Path",
     "description": "Write down a wish, plan for what gets in the way, and practise it a little each day."
   },
-  "placeholder": {
-    "headline": "Your path. Starting soon.",
-    "note": "A quiet place to write a wish, name the obstacle, and practise the steps."
+  "nav": {
+    "label": "Main navigation",
+    "today": "Today",
+    "board": "Board",
+    "jars": "Shelf"
+  },
+  "footer": {
+    "practice": "A self-practice tool, not therapy",
+    "privacy": "Your writing stays on this device"
+  },
+  "today": {
+    "title": "Today",
+    "lead": "Look at the steps first, then write down the one you took today.",
+    "emptyTitle": "Nothing written down yet",
+    "emptyBody": "Write a wish, the best realistic outcome, the obstacle inside you, and one if-then line.",
+    "emptyAction": "Write your first wish"
+  },
+  "board": {
+    "title": "Board",
+    "lead": "Most of the board belongs to steps you can repeat.",
+    "emptyTitle": "The board is empty",
+    "emptyBody": "Start with three steps you can repeat, then one picture of how it turns out.",
+    "emptyAction": "Start the board"
+  },
+  "jars": {
+    "title": "Shelf",
+    "lead": "One wish is one jar, and the days behind you are the footprints in it.",
+    "emptyTitle": "No jars on the shelf yet",
+    "emptyBody": "Start a wish and the first jar appears here.",
+    "emptyAction": "Open a new jar"
   },
   "language": {
     "label": "Language",
     "switchTo": "Switch to {language}"
+  },
+  "styleguide": {
+    "title": "Warm notebook",
+    "lead": "This page is the design spec: colour, type and components, in light and dark.",
+    "theme": {
+      "label": "Appearance",
+      "system": "Follow the system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "sections": {
+      "colour": "Colour",
+      "type": "Type",
+      "buttons": "Buttons",
+      "fields": "Fields",
+      "chips": "Chips",
+      "cards": "Cards",
+      "tiles": "Board tiles",
+      "empty": "Empty states",
+      "highlight": "Highlighter",
+      "grid": "Graph paper",
+      "sheet": "Bottom sheet"
+    },
+    "swatch": {
+      "ink": "Ink",
+      "paper": "Paper",
+      "paper2": "Paper 2",
+      "terracotta": "Terracotta",
+      "terracottaStrong": "Terracotta strong",
+      "honey": "Honey",
+      "kraft": "Kraft"
+    },
+    "notes": {
+      "terracotta": "Path dots, tiles, marks and large headings only.",
+      "terracottaStrong": "Button fills and links; white text on it passes AA.",
+      "honey": "Highlighter, one phrase a page, always with ink text.",
+      "type": "Headings 700, body 400, 16–17px, line-height 1.75.",
+      "grid": "Faint kraft grid and the notebook margin line."
+    },
+    "demo": {
+      "heading1": "One small step forward today",
+      "heading2": "A smaller heading reads like this",
+      "body": "Body text is this size: write the wish, picture how it turns out, name the obstacle inside you, then give yourself one if-then line.",
+      "numbers": "66 days · day 12 · 8 footprints",
+      "wishLabel": "Wish",
+      "wishHint": "One sentence, in your own words.",
+      "wishPlaceholder": "Write for thirty focused minutes each morning",
+      "noteLabel": "Write down today",
+      "noteHint": "A few words is plenty. Nobody else sees this.",
+      "notePlaceholder": "Only ten minutes today, but I sat down.",
+      "noteError": "Still empty — one line is enough",
+      "vividLabel": "How clear was the picture?",
+      "vividFaint": "A bit faint",
+      "vividSome": "Clear enough",
+      "vividClear": "Very clear",
+      "chipsLabel": "If… (pick a moment)",
+      "cue1": "I sit at the desk at seven",
+      "cue2": "I am on the train",
+      "cue3": "The dinner things are away",
+      "cardTitle": "If I sit at the desk at seven, I write for ten minutes.",
+      "cardCaption": "This is your if-then line. It does not have to be finished in one go.",
+      "cardBody": "Obstacle: the moment I sit down I want to check messages.",
+      "tile1": "Open yesterday's file",
+      "tile1Caption": "A ten-second step",
+      "tile2": "Write for ten minutes",
+      "tile2Caption": "Badly written still counts",
+      "tile3": "Save it, write down today",
+      "tile3Caption": "Leave a footprint",
+      "tileOutcome": "The morning it is finished, the tea is still hot",
+      "tileOutcomeCaption": "One picture of how it turns out, no more.",
+      "highlight": "Most of the board belongs to <mark>steps you can repeat</mark>.",
+      "sheetOpen": "Write down today's footprint",
+      "sheetTitle": "Write down today",
+      "sheetSave": "Save it",
+      "sheetCancel": "Not now",
+      "buttonPrimary": "Save it",
+      "buttonSecondary": "Not now",
+      "buttonGhost": "Change it",
+      "buttonDisabled": "Not ready to save"
+    }
   }
 }

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, typecheck, test, build
+    name: Lint, copy, typecheck, test, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +31,9 @@ jobs:
 
       - name: Lint
         run: pnpm lint
+
+      - name: Copy check
+        run: pnpm check:copy
 
       - name: Typecheck
         run: pnpm typecheck
