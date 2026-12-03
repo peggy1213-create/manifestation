@@ -29,15 +29,19 @@
      not furniture: they read on paper and have to be fainter in the dark. */
   --rule-strength: 18%;
   --grid-strength: 14%;
-  /* The two families fonts.css declares: the subset cut to our own copy, then
-     the whole face for characters a person writes themselves. Inter still
-     comes from next/font; it is the CJK next/font cannot ship. */
+  /* 'Noto Sans TC UI' is what fonts.css ships: a 67 KB subset cut to our own
+     copy. Plain 'Noto Sans TC' has no @font-face, so it matches only a reader
+     who already has the face installed. Inter still comes from next/font; the
+     CJK is what next/font cannot ship. */
   --font-noto-sans-tc: 'Noto Sans TC UI', 'Noto Sans TC';
   /* Inter first, because it owns the Latin and the numbers (CLAUDE.md,
      "Design") and covers no CJK, so every Chinese character falls through to
-     Noto Sans TC — and an English page never fetches a Chinese slice to draw
-     Latin. The system faces at the end are what shows while a file is still
-     loading (font-display: swap). */
+     Noto Sans TC.
+     The system faces after it are not decoration. They cover what we
+     deliberately do not ship: the characters a reader writes in their own
+     願望 or 足跡, which no subset of our copy can anticipate. They are also
+     what shows for the moment the subset is still loading
+     (font-display: swap). */
   --font-sans-stack: var(--font-inter), var(--font-noto-sans-tc), 'PingFang TC', 'Noto Sans CJK TC',
     'Microsoft JhengHei', sans-serif;
   --font-numeric-stack: var(--font-inter), var(--font-noto-sans-tc), 'PingFang TC',

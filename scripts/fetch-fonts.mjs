@@ -5,50 +5,46 @@
  * Google publishes no named CJK subset for it — so zh-TW, the product's first
  * locale, fell back to whatever sans the device happened to have.
  *
- * What gets written is two things, and the split is the point:
+ * What gets written is one small file, cut with harfbuzz from the variable
+ * face to exactly the characters our own copy uses. That is every label in the
+ * app, for tens of kilobytes.
  *
- *   1. One small subset cut to exactly the characters our own copy uses
- *      (messages/ and src/, 270-odd of them). It carries every page's chrome
- *      and costs tens of kilobytes.
- *   2. Google's own slicing of the whole face, as a fallback for characters we
- *      do not ship — above all the ones a person writes in their own 願望 or
- *      足跡. Each slice declares the `unicode-range` it covers, so a browser
- *      fetches one only when such a character actually appears.
+ * It is deliberately not the whole face. Shipping all of Traditional Chinese,
+ * even sliced by unicode-range the way Google serves it, means 4 MB in the
+ * repository for characters only a reader's own writing would reach. Those
+ * characters — what someone types into their 願望 or 足跡 — come from the
+ * system faces at the end of the stack in globals.css instead: PingFang TC on
+ * Apple, Microsoft JhengHei on Windows, Noto Sans CJK TC on Android and most
+ * Linux. A reader's own words stay readable; the app's chrome is the part that
+ * has to look right everywhere, and that is what we ship.
  *
- * Without (1), a zh-TW page pulled eleven ~70 KB slices just to draw its own
- * labels. Both files are variable-weight, so 400 and 700 come from one file.
+ * The file is variable with the axis cut to 400-700, so headings and body come
+ * from one request. The output is committed, so no build and no CI run reaches
+ * Google or GitHub.
  *
- * Run `pnpm fonts:fetch` to refresh; the output is committed, so no build and
- * no CI run ever reaches Google.
+ * Run `pnpm fonts:fetch` to refresh.
  */
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import subsetFont from 'subset-font';
 
-const CSS_SOURCE =
-  'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap';
 const TTF_SOURCE =
   'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf';
 const LICENCE_SOURCE = 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/OFL.txt';
 
 const OUT_DIR = join('public', 'fonts', 'noto-sans-tc');
 const CSS_PATH = join('src', 'app', 'fonts.css');
+const SUBSET_FILE = 'noto-sans-tc-ui.woff2';
 const UI_FAMILY = 'Noto Sans TC UI';
 const PUNCTUATION_FAMILY = 'Noto Sans TC Punctuation';
-const FULL_FAMILY = 'Noto Sans TC';
 
-// Google serves woff2 and the variable face only to browsers it recognises.
-const UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
-  '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-
-async function get(url, init) {
-  const response = await fetch(url, init);
+async function get(url) {
+  const response = await fetch(url);
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
   return response;
 }
 
-/** Every character our own copy renders: the UI subset has to cover all of it. */
+/** Every character our own copy renders: the subset has to cover all of it. */
 function copyCharacters() {
   const characters = new Set();
 
@@ -75,11 +71,6 @@ function copyCharacters() {
   return [...characters].sort();
 }
 
-/** Good enough for counting characters: strips // and block comments. */
-function withoutComments(source) {
-  return source.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
-}
-
 function sourceFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
@@ -89,6 +80,11 @@ function sourceFiles(dir) {
     if (/\.test\.tsx?$/.test(entry.name)) return [];
     return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
   });
+}
+
+/** Good enough for counting characters: strips // and block comments. */
+function withoutComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
 }
 
 /** `U+4e00, U+ff0c-ff0d` — the range a browser matches characters against. */
@@ -111,7 +107,6 @@ if (existsSync(OUT_DIR)) {
 }
 mkdirSync(OUT_DIR, { recursive: true });
 
-// 1. The UI subset, cut from the variable face itself.
 const characters = copyCharacters();
 const source = Buffer.from(await (await get(TTF_SOURCE)).arrayBuffer());
 const subset = await subsetFont(source, characters.join(''), {
@@ -121,93 +116,51 @@ const subset = await subsetFont(source, characters.join(''), {
   // be fetched to draw a heading over body text.
   variationAxes: { wght: { min: 400, max: 700 } },
 });
-writeFileSync(join(OUT_DIR, 'noto-sans-tc-ui.woff2'), subset);
-
-// 2. Google's slicing of the whole face, for everything we do not ship.
-const css = await (await get(CSS_SOURCE, { headers: { 'User-Agent': UA } })).text();
-
-/** Kept in the order Google lists them; the local name is the position, since
- *  the Latin and Cyrillic slices at the end carry no number in their URL. */
-const slices = new Map();
-
-for (const [, body] of css.matchAll(/@font-face\s*{([^}]*)}/g)) {
-  const url = body.match(/url\((\S+?)\)/)?.[1];
-  const range = body.match(/unicode-range:\s*([^;]+);/)?.[1]?.trim();
-  if (!url || !range) throw new Error('unexpected @font-face from Google:\n' + body);
-
-  // Both weights point at the same variable file, so the second mention of a
-  // slice is a duplicate — and must agree, or the two weights would cover
-  // different characters and one declaration could not stand for both.
-  const seen = slices.get(url);
-  if (seen && seen.range !== range) {
-    throw new Error(`${url} covers different ranges per weight; one file cannot serve both`);
-  }
-  if (!seen) slices.set(url, { url, range, name: String(slices.size).padStart(3, '0') });
-}
-
-if (slices.size === 0) throw new Error('Google returned no slices');
-
-let sliceBytes = 0;
-for (const slice of slices.values()) {
-  const body = Buffer.from(
-    await (await get(slice.url, { headers: { 'User-Agent': UA } })).arrayBuffer(),
-  );
-  if (body.subarray(0, 4).toString('latin1') !== 'wOF2') throw new Error(`${slice.url}: not woff2`);
-  writeFileSync(join(OUT_DIR, `noto-sans-tc-${slice.name}.woff2`), body);
-  sliceBytes += body.length;
-}
+writeFileSync(join(OUT_DIR, SUBSET_FILE), subset);
 
 // Vendoring the face means shipping its licence beside it.
 writeFileSync(join(OUT_DIR, 'LICENSE.txt'), await (await get(LICENCE_SOURCE)).text());
-
-const face = (family, file, range) => `@font-face {
-  font-family: '${family}';
-  font-style: normal;
-  /* One variable file covers the range, so headings at 700 and body at 400
-     cost nothing extra. */
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/noto-sans-tc/${file}') format('woff2');
-  unicode-range: ${range};
-}`;
 
 // The ellipsis is the one mark both faces carry and draw differently: Inter
 // sits it on the baseline, zh-TW expects it centred. It gets a family of its
 // own — the same file, so no extra bytes — that Chinese pages put ahead of
 // Inter; see `body:lang(zh-TW)` in globals.css.
-if (!characters.includes('\u2026')) {
+if (!characters.includes('…')) {
   throw new Error('the subset no longer covers U+2026; drop the punctuation face');
 }
 
-const blocks = [
-  face(PUNCTUATION_FAMILY, 'noto-sans-tc-ui.woff2', 'U+2026'),
-  face(UI_FAMILY, 'noto-sans-tc-ui.woff2', unicodeRange(characters)),
-  ...[...slices.values()].map((slice) =>
-    face(FULL_FAMILY, `noto-sans-tc-${slice.name}.woff2`, slice.range),
-  ),
-];
+const face = (family, range) => `@font-face {
+  font-family: '${family}';
+  font-style: normal;
+  /* One variable file covers both design weights, so a heading over body text
+     is still a single request. */
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/noto-sans-tc/${SUBSET_FILE}') format('woff2');
+  unicode-range: ${range};
+}`;
 
 writeFileSync(
   CSS_PATH,
   `/*
  * Generated by scripts/fetch-fonts.mjs — do not edit by hand. Run \`pnpm fonts:fetch\`.
  *
- * '${UI_FAMILY}' is cut to the ${characters.length} characters our own copy uses, and is
- * what draws every label in the app. '${FULL_FAMILY}' is the whole face in
- * ${slices.size} unicode-range slices, fetched only for a character we do not ship —
- * what someone writes in their own 願望 or 足跡.
+ * '${UI_FAMILY}' is cut to the ${characters.length} characters our own copy uses, and draws
+ * every label in the app. A character we do not ship — what a reader writes in
+ * their own 願望 or 足跡 — comes from the system faces at the end of the stack
+ * in globals.css, not from here.
  *
- * '${PUNCTUATION_FAMILY}' is the same subset file again, declared for the one mark
+ * '${PUNCTUATION_FAMILY}' is the same file declared again for the one mark
  * Inter also carries but draws differently; only zh-TW pages reach for it.
  *
  * Licence: public/fonts/noto-sans-tc/LICENSE.txt (SIL OFL 1.1).
  */
 
-${blocks.join('\n\n')}
+${face(PUNCTUATION_FAMILY, 'U+2026')}
+
+${face(UI_FAMILY, unicodeRange(characters))}
 `,
 );
 
-const kb = (value) => `${Math.round(value / 1024)} KB`;
-console.log(`UI subset: ${characters.length} characters, ${kb(subset.length)}`);
-console.log(`fallback:  ${slices.size} slices, ${kb(sliceBytes)}`);
+console.log(`subset: ${characters.length} characters, ${Math.round(subset.length / 1024)} KB`);
 console.log(`wrote ${CSS_PATH}`);
