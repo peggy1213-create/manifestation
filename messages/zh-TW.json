@@ -3,12 +3,119 @@
     "name": "顯化",
     "description": "用科學方法練習顯化：寫下願望、看見過程、記下今天的足跡。"
   },
-  "placeholder": {
-    "headline": "顯化。即將開始。",
-    "note": "這裡正在準備一個以過程為主的顯化練習空間。"
+  "nav": {
+    "label": "主要導覽",
+    "today": "今天",
+    "board": "顯化板",
+    "jars": "罐子架"
+  },
+  "footer": {
+    "practice": "這是自我練習工具，不是心理治療",
+    "privacy": "你的資料只存在這台裝置上"
+  },
+  "today": {
+    "title": "今天",
+    "lead": "先看一眼過程，再記下今天的一小步。",
+    "emptyTitle": "還沒有顯化",
+    "emptyBody": "寫下一個願望、最好的結果、心裡會遇到的阻礙，和一句「如果…就…」。",
+    "emptyAction": "寫下第一個顯化"
+  },
+  "board": {
+    "title": "顯化板",
+    "lead": "板上大部分的位置，留給可以重複做的小行動。",
+    "emptyTitle": "顯化板還是空的",
+    "emptyBody": "先放上三個可以重複做的小行動，再放一張結果的畫面。",
+    "emptyAction": "開始排顯化板"
+  },
+  "jars": {
+    "title": "罐子架",
+    "lead": "一個顯化是一個罐子，走過的日子就是裡面的足跡。",
+    "emptyTitle": "架上還沒有罐子",
+    "emptyBody": "開始一個顯化，這裡就會出現第一個罐子。",
+    "emptyAction": "開一個新罐子"
   },
   "language": {
     "label": "語言",
     "switchTo": "切換到 {language}"
+  },
+  "styleguide": {
+    "title": "暖調筆記",
+    "lead": "這一頁是設計規格：顏色、字體與元件在亮色與暗色下的樣子。",
+    "theme": {
+      "label": "顯示模式",
+      "system": "跟著系統",
+      "light": "亮色",
+      "dark": "暗色"
+    },
+    "sections": {
+      "colour": "顏色",
+      "type": "字體",
+      "buttons": "按鈕",
+      "fields": "輸入",
+      "chips": "標籤",
+      "cards": "卡片",
+      "tiles": "顯化板磚",
+      "empty": "空狀態",
+      "highlight": "螢光筆",
+      "grid": "格線紙",
+      "sheet": "底部抽屜"
+    },
+    "swatch": {
+      "ink": "墨色 ink",
+      "paper": "紙色 paper",
+      "paper2": "紙色 2 paper-2",
+      "terracotta": "陶土 terracotta",
+      "terracottaStrong": "深陶土 terracotta-strong",
+      "honey": "蜂蜜 honey",
+      "kraft": "牛皮 kraft"
+    },
+    "notes": {
+      "terracotta": "只用在路徑圓點、磚、記號與大標題。",
+      "terracottaStrong": "按鈕底色與連結，白字在上面通過 AA。",
+      "honey": "螢光筆，一頁只畫一句，字一律用墨色。",
+      "type": "標題 700，內文 400，16–17px，行高 1.75。",
+      "grid": "淡牛皮格線與筆記本的邊界線。"
+    },
+    "demo": {
+      "heading1": "今天想往前走一小步",
+      "heading2": "小標題看起來是這樣",
+      "body": "內文是這個大小：寫下願望，想一下最好的結果，再寫下心裡會遇到的阻礙，然後給自己一句「如果…就…」。",
+      "numbers": "66 天 · 第 12 天 · 8 個足跡",
+      "wishLabel": "願望",
+      "wishHint": "一句話，用你自己的話說。",
+      "wishPlaceholder": "每天早上專心寫作三十分鐘",
+      "noteLabel": "記下今天",
+      "noteHint": "寫幾個字就好，沒有人會看到。",
+      "notePlaceholder": "今天只寫了十分鐘，但坐下來了。",
+      "noteError": "這裡還是空的，寫一句就好",
+      "vividLabel": "剛才的畫面有多清楚？",
+      "vividFaint": "有點模糊",
+      "vividSome": "還算清楚",
+      "vividClear": "很清楚",
+      "chipsLabel": "如果…（挑一個時機）",
+      "cue1": "早上七點坐到桌前",
+      "cue2": "通勤的時候",
+      "cue3": "晚餐收完以後",
+      "cardTitle": "如果早上七點坐到桌前，就先寫十分鐘。",
+      "cardCaption": "這是你的「如果…就…」，不用一次做完。",
+      "cardBody": "阻礙：一坐下就想先看訊息。",
+      "tile1": "打開昨天的檔案",
+      "tile1Caption": "十秒的小行動",
+      "tile2": "寫十分鐘",
+      "tile2Caption": "寫得爛也算",
+      "tile3": "存檔，寫下今天",
+      "tile3Caption": "留一個足跡",
+      "tileOutcome": "寫完的那天早上，茶還是熱的",
+      "tileOutcomeCaption": "結果的畫面只放一張。",
+      "highlight": "顯化板上，大部分的位置留給<mark>可以重複做的小行動</mark>。",
+      "sheetOpen": "寫下今天的足跡",
+      "sheetTitle": "記下今天",
+      "sheetSave": "存下來",
+      "sheetCancel": "先不要",
+      "buttonPrimary": "存下來",
+      "buttonSecondary": "先不要",
+      "buttonGhost": "改一下",
+      "buttonDisabled": "還不能存"
+    }
   }
 }

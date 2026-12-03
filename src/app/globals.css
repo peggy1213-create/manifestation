@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 
-/* Warm notebook (暖調筆記) — see CLAUDE.md "Design". */
+/* Warm notebook (暖調筆記) — see CLAUDE.md "Design".
+ *
+ * Light is the default. Dark follows the reader's system setting, and
+ * `data-theme` on <html> overrides both so the styleguide can show either on
+ * demand. The dark block is written twice on purpose: a media query and a plain
+ * selector cannot share one rule. Keep the two copies in step. */
 :root {
   --ink: #2e2219;
   --paper: #fbf4ea;
@@ -18,10 +23,14 @@
   /* Text on a terracotta-strong fill. The accent is dark on paper and light on
      dark paper, so the text on it has to flip the other way to keep AA. */
   --text-on-accent: #ffffff;
+  /* How strongly the kraft lines show. The grid and margin line are a motif,
+     not furniture: they read on paper and have to be fainter in the dark. */
+  --rule-strength: 18%;
+  --grid-strength: 14%;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --ink: #f3e9dc;
     --paper: #17110c;
     --paper-2: #221a13;
@@ -31,7 +40,23 @@
     --kraft: #6b5440;
     --highlight-from: 0%;
     --text-on-accent: #2e2219;
+    --rule-strength: 60%;
+    --grid-strength: 40%;
   }
+}
+
+:root[data-theme='dark'] {
+  --ink: #f3e9dc;
+  --paper: #17110c;
+  --paper-2: #221a13;
+  --terracotta: #e8835a;
+  --terracotta-strong: #f09a73;
+  --honey: #f6c85f;
+  --kraft: #6b5440;
+  --highlight-from: 0%;
+  --text-on-accent: #2e2219;
+  --rule-strength: 60%;
+  --grid-strength: 40%;
 }
 
 @theme inline {
@@ -42,27 +67,65 @@
   --color-terracotta-strong: var(--terracotta-strong);
   --color-honey: var(--honey);
   --color-on-accent: var(--text-on-accent);
+  --color-on-honey: var(--ink-on-honey);
   --color-kraft: var(--kraft);
-  --font-sans: var(--font-noto-sans-tc), var(--font-inter), sans-serif;
+  /* Noto Sans TC first, Inter for Latin and numbers. next/font can self-host
+     only the Latin slice of Noto Sans TC — Google exposes no CJK subset to it —
+     so the Chinese glyphs come from the reader's system face, and the stack
+     names the good ones rather than landing on a default sans. */
+  --font-sans: var(--font-noto-sans-tc), var(--font-inter), 'PingFang TC', 'Noto Sans CJK TC',
+    'Microsoft JhengHei', 'Hiragino Sans CNS', sans-serif;
+  --font-numeric: var(--font-inter), var(--font-noto-sans-tc), 'PingFang TC', 'Noto Sans CJK TC',
+    sans-serif;
+}
+
+html {
+  color-scheme: light;
+  background-color: var(--paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) {
+    color-scheme: dark;
+  }
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 body {
   background-color: var(--paper);
   color: var(--ink);
-  /* Faint kraft graph-paper grid. */
+  font-size: 17px;
+  line-height: 1.75;
+  /* Nothing in the design needs sideways scrolling, and a stray wide child at
+     375px should be visible as a bug, not as a swipe. */
+  overflow-x: hidden;
+}
+
+/* Faint kraft graph-paper grid. A motif, so it is a component (GraphPaper),
+   not something the body carries everywhere. */
+.graph-paper {
   background-image: linear-gradient(
       to right,
-      color-mix(in srgb, var(--kraft) 18%, transparent) 1px,
+      color-mix(in srgb, var(--kraft) var(--grid-strength), transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--kraft) 18%, transparent) 1px,
+      color-mix(in srgb, var(--kraft) var(--grid-strength), transparent) 1px,
       transparent 1px
     );
   background-size: 24px 24px;
-  font-size: 17px;
-  line-height: 1.75;
+  /* Lines start from the top-left of the element, so a grid never looks
+     cropped mid-square when a card sits on it. */
+  background-position: 0 0;
+}
+
+/* The margin line down a notebook page. */
+.notebook-margin {
+  border-inline-start: 1px solid color-mix(in srgb, var(--kraft) var(--rule-strength), transparent);
 }
 
 /* Honey highlighter swipe, for one phrase at a time. */
@@ -73,9 +136,65 @@ body {
     color-mix(in srgb, var(--honey) 70%, transparent) var(--highlight-from)
   );
   color: var(--ink-on-honey);
+  /* A swipe runs a little past the words, as a real marker does. */
+  padding-inline: 0.15em;
+  box-decoration-break: clone;
 }
 
 :focus-visible {
   outline: 2px solid var(--terracotta-strong);
   outline-offset: 3px;
+}
+
+/* A slider is one of the few controls with no accessible native styling, so it
+   is drawn here: a kraft rule with a terracotta-strong thumb, 44px of touch
+   height around a 4px track. */
+.slider-notebook {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider-notebook::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--kraft) 70%, transparent);
+}
+
+.slider-notebook::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--kraft) 70%, transparent);
+}
+
+.slider-notebook::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  background: var(--terracotta-strong);
+  border: 2px solid var(--paper);
+}
+
+.slider-notebook::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--paper);
+  border-radius: 9999px;
+  background: var(--terracotta-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

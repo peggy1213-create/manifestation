@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/zh-TW/', lang: 'zh-TW', headline: '顯化。即將開始。' },
-  { path: '/en/', lang: 'en', headline: 'Your path. Starting soon.' },
+  { path: '/zh-TW/', lang: 'zh-TW', headline: '今天' },
+  { path: '/en/', lang: 'en', headline: 'Today' },
 ];
 
 for (const { path, lang, headline } of pages) {
-  test(`${lang} placeholder page renders`, async ({ page }) => {
+  test(`${lang} today page renders`, async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
