@@ -55,3 +55,20 @@ test('every tab target is at least 44px tall and the page never scrolls sideways
   }));
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
 });
+
+test('every control that can be pressed says so under the pointer', async ({ page }) => {
+  // Tailwind v4 gives buttons `cursor: default`, which reads as inert — the
+  // first thing anyone tries on a new page is hovering the obvious button.
+  await page.goto('/zh-TW/styleguide/');
+
+  for (const name of ['存下來', '先不要', '改一下', '寫下今天的足跡', '暗色']) {
+    const control = page.getByRole('button', { name }).first();
+    await expect(control, `${name} should look pressable`).toHaveCSS('cursor', 'pointer');
+  }
+
+  // A disabled button says the opposite, and links keep the browser default.
+  await expect(page.getByRole('button', { name: '還不能存' })).toHaveCSS('cursor', 'not-allowed');
+  await expect(
+    page.getByRole('navigation', { name: '主要導覽' }).getByRole('link', { name: '顯化板' }),
+  ).toHaveCSS('cursor', 'pointer');
+});

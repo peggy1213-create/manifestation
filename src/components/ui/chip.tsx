@@ -14,7 +14,7 @@ export function Chip({
     <button
       type="button"
       aria-pressed={selected}
-      className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm ${
+      className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm ${
         selected
           ? 'bg-honey text-on-honey border-transparent font-bold'
           : 'border-ink/55 text-ink hover:border-ink bg-transparent'
