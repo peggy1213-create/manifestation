@@ -41,6 +41,15 @@ Cloudflare installs with pnpm automatically because `pnpm-lock.yaml` is committe
 then runs `pnpm build`, which writes `out/`, which `wrangler deploy` uploads using
 `wrangler.jsonc`. That file has **no `main`**, so nothing but static files is served.
 
+`wrangler.jsonc` also carries `build.command`, so `wrangler deploy` runs `pnpm build`
+itself. The deploy therefore works even if the dashboard's Build command field is
+empty — leaving it empty is what made the first deploy fail with
+`assets.directory ... does not exist`. Set the field anyway; the two together just
+mean a missed field cannot break the deploy.
+
+The `name` in `wrangler.jsonc` must match the Worker the import created, or
+`wrangler deploy` quietly creates a second, unconnected Worker.
+
 ## Turn on branch and PR previews
 
 After the first production deploy, in the Worker's own page:

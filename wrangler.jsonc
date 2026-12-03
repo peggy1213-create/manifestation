@@ -1,11 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "clearpath",
+  "name": "manifestation",
   "compatibility_date": "2026-11-21",
 
   // Static assets only: `next build` with `output: 'export'` writes ./out, and
   // Cloudflare serves it directly. There is deliberately no "main", so no
   // Worker script runs — which is why this deploy has no D1, R2 or OAuth.
+  // Cloudflare runs this before it deploys, so the deploy works even when the
+  // dashboard's own build command is empty — which is what broke the first one.
+  "build": {
+    "command": "pnpm build",
+  },
+
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page",
