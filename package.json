@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "check:copy": "node scripts/check-copy.mjs",
     "fonts:fetch": "node scripts/fetch-fonts.mjs",
+    "icons:build": "node scripts/make-icons.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

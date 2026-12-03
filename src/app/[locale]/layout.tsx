@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
@@ -32,8 +32,32 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'app' });
-  return { title: t('name'), description: t('description') };
+  return {
+    title: t('name'),
+    description: t('description'),
+    // 加入主畫面 opens the app full screen and gives it longer-lived storage
+    // on iOS, which is the closest thing to "my writing stays put" without a
+    // server. The manifest is one file for both locales, so it carries both
+    // names rather than choosing one.
+    manifest: '/manifest.webmanifest',
+    icons: {
+      icon: [
+        { url: '/icons/icon.svg', type: 'image/svg+xml' },
+        { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      ],
+      apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
+    },
+    appleWebApp: { capable: true, title: t('name'), statusBarStyle: 'default' },
+  };
 }
+
+/** Paper, in both themes, so the browser chrome matches the page. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FBF4EA' },
+    { media: '(prefers-color-scheme: dark)', color: '#17110C' },
+  ],
+};
 
 export default async function LocaleLayout({
   children,

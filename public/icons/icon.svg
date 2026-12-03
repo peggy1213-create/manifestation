@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="一個裝著彈珠的罐子">
+  <!-- Warm notebook, at icon size: paper, a faint kraft grid, a jar of 足跡. -->
+  <rect width="512" height="512" rx="96" fill="#FBF4EA" />
+  <g stroke="#C9A27A" stroke-width="2" opacity="0.35">
+    <path d="M0 128h512M0 192h512M0 256h512M0 320h512M0 384h512" />
+    <path d="M128 0v512M192 0v512M256 0v512M320 0v512M384 0v512" />
+  </g>
+  <!-- The jar: a lid, a neck, and a body with room left in it. -->
+  <rect x="186" y="86" width="140" height="30" rx="12" fill="#C9A27A" />
+  <path
+    d="M202 116h108v34c0 12 6 18 16 24 28 17 46 48 46 82v110c0 29-23 52-52 52H188c-29 0-52-23-52-52V256c0-34 18-65 46-82 10-6 16-12 16-24z"
+    fill="none"
+    stroke="#2E2219"
+    stroke-width="14"
+    stroke-linejoin="round"
+  />
+  <!-- 足跡 inside: rows of three and two, hex packed, the way marbles settle. -->
+  <g fill="#D9683C">
+    <circle cx="190" cy="356" r="30" />
+    <circle cx="256" cy="356" r="30" />
+    <circle cx="322" cy="356" r="30" />
+    <circle cx="223" cy="300" r="30" />
+    <circle cx="289" cy="300" r="30" />
+  </g>
+  <circle cx="256" cy="244" r="30" fill="#F6C85F" />
+</svg>

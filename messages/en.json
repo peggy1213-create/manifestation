@@ -118,5 +118,105 @@
       "buttonGhost": "Change it",
       "buttonDisabled": "Not ready to save"
     }
+  },
+  "cards": {
+    "name-the-cue": {
+      "title": "Find a fixed moment",
+      "body": "Pick something that happens every day — the bin goes out, the laptop closes, the kids fall asleep — and put your small step straight after it."
+    },
+    "write-if-then": {
+      "title": "Write one if-then line",
+      "body": "One line is enough: if (that moment), then (that small step). People who write it down do it more often."
+    },
+    "pick-one-place": {
+      "title": "Pick one place",
+      "body": "The same thing in the same place is easier the second time. Choose the spot today."
+    },
+    "plan-for-tired": {
+      "title": "Decide now what tired looks like",
+      "body": "Being tired is not a lack of willpower, it is a lack of a decision made earlier. Write the if-then line for that evening now."
+    },
+    "two-minute-version": {
+      "title": "The two-minute version",
+      "body": "Shrink today down to two minutes. The two-minute day is a marble too."
+    },
+    "smallest-first-move": {
+      "title": "The smallest first move",
+      "body": "You do not have to finish. Put the shoes on, open the file, fill the glass."
+    },
+    "set-a-timer": {
+      "title": "Set a five-minute timer",
+      "body": "You may stop when it rings. Carrying on is yours to choose, not something owed."
+    },
+    "let-today-pass": {
+      "title": "Let today pass",
+      "body": "A day you did not get to is still part of the path. This square is grey, not red."
+    },
+    "rest-counts": {
+      "title": "Rest is on the path too",
+      "body": "Resting is not leaving the path. Pick it up tomorrow, a little further along."
+    },
+    "start-again-tomorrow": {
+      "title": "Tomorrow is a fine place to start again",
+      "body": "A few quiet days do not rub out the footprints behind you. You can come back whenever you like."
+    },
+    "repeat-one-step": {
+      "title": "Repeat the same small step",
+      "body": "Something new does not need to be big; repeating is what makes it easy. Do the one you did last time."
+    },
+    "same-time-tomorrow": {
+      "title": "Same time tomorrow",
+      "body": "Fix the time once and you stop deciding it every day."
+    },
+    "leave-it-ready": {
+      "title": "Leave it ready tonight",
+      "body": "Put what you need where you will see it. Tomorrow has one less reason to skip."
+    },
+    "name-the-obstacle": {
+      "title": "Name what gets in the way",
+      "body": "Write down the thing that actually stops you — the one inside you, not somebody else."
+    },
+    "what-usually-stops-me": {
+      "title": "What usually stops you",
+      "body": "Think of the last time it did not happen. What was going on? Write the next if-then line from there."
+    },
+    "picture-the-step": {
+      "title": "Picture yourself doing the step",
+      "body": "Not the outcome: the thirty seconds of your hands doing it, your feet walking."
+    },
+    "read-your-own-words": {
+      "title": "Read your own words again",
+      "body": "Go back to the wish and the why you wrote. Your words, not a line from someone else."
+    }
+  },
+  "storage": {
+    "problem": {
+      "unavailable": "This browser has nowhere to save, so what you write here will be gone once you leave the page.",
+      "blocked": "The browser has shut off storage for this site, which private windows often do. You can still write, but it will not be kept once you leave.",
+      "quota": "There is no room left on this device. Export a backup file, then delete a few older wishes, and you can write down today again.",
+      "unreadable": "What was saved here could not be read, so this starts empty. The old data is still in the browser and has not been written over.",
+      "tooNew": "This data was written by a newer version. It has been left untouched — reload the page to get the newest version and try again.",
+      "invalidBackup": "This file does not look like one of our backup files, so nothing was brought in."
+    },
+    "homeScreen": {
+      "title": "Add this to your Home Screen so your writing stays put",
+      "step1": "Tap the share icon below",
+      "step2": "Scroll down to \"Add to Home Screen\", then tap \"Add\"",
+      "separate": "The Home Screen app and Safari keep separate data, so pick one and write there. To move what you have, export a backup file here first and bring it in from the Home Screen app.",
+      "dismiss": "Got it"
+    },
+    "backup": {
+      "title": "Backup and import",
+      "lead": "What you write stays on this device. Export a backup file and nothing is lost when you change phone or clear your browser data.",
+      "export": "Export a backup file",
+      "import": "Bring in a backup file",
+      "previewTitle": "This file holds",
+      "previewCounts": "{wishes} wishes, {marbles} marbles, {jars} jars",
+      "previewDates": "From {firstDate} to {lastDate}",
+      "previewNotes": "Some of the file could not be read by this version; what will come in is listed above.",
+      "replaceWarning": "Bringing this in replaces everything you have written here.",
+      "replace": "Replace what is here",
+      "cancel": "Not now"
+    }
   }
 }
