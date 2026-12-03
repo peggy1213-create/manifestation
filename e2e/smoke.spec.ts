@@ -30,6 +30,25 @@ test('the language switcher moves between the two trees', async ({ page }) => {
   await expect(page).toHaveURL(/\/zh-TW\/$/);
 });
 
+// On the home page a switcher that keeps your place and one that always goes
+// back to the start look identical, which is how the second shipped.
+for (const [path, English, Chinese] of [
+  ['board/', '/en/board/', '/zh-TW/board/'],
+  ['jars/', '/en/jars/', '/zh-TW/jars/'],
+  ['styleguide/', '/en/styleguide/', '/zh-TW/styleguide/'],
+] as const) {
+  test(`the switcher keeps your place on ${path}`, async ({ page }) => {
+    await page.goto(`/zh-TW/${path}`);
+
+    await page.getByRole('link', { name: 'English' }).click();
+    await expect(page).toHaveURL(new RegExp(`${English}$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.getByRole('link', { name: '繁體中文' }).click();
+    await expect(page).toHaveURL(new RegExp(`${Chinese}$`));
+  });
+}
+
 test('/ sends an English browser to the English tree', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'en-GB' });
   const page = await context.newPage();

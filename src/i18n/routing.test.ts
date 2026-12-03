@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultLocale, isLocale, locales, matchLocale } from './routing';
+import { defaultLocale, isLocale, localePath, locales, matchLocale } from './routing';
 
 describe('isLocale', () => {
   it('accepts the locales we ship and nothing else', () => {
@@ -38,5 +38,31 @@ describe('matchLocale', () => {
 
   it('only ever returns a locale we ship', () => {
     expect(locales).toContain(matchLocale(['ja']));
+  });
+});
+
+describe('localePath', () => {
+  it('keeps the page and swaps the locale', () => {
+    expect(localePath('/zh-TW/board/', 'en')).toBe('/en/board/');
+    expect(localePath('/en/jars/', 'zh-TW')).toBe('/zh-TW/jars/');
+    expect(localePath('/zh-TW/styleguide/', 'en')).toBe('/en/styleguide/');
+  });
+
+  it('handles the locale home page', () => {
+    expect(localePath('/zh-TW/', 'en')).toBe('/en/');
+    expect(localePath('/en', 'zh-TW')).toBe('/zh-TW/');
+  });
+
+  it('leaves a deeper path intact', () => {
+    expect(localePath('/zh-TW/jars/abc/', 'en')).toBe('/en/jars/abc/');
+  });
+
+  it('adds a locale to a path that has none', () => {
+    expect(localePath('/', 'en')).toBe('/en/');
+    expect(localePath('/board/', 'en')).toBe('/en/board/');
+  });
+
+  it('is its own inverse', () => {
+    expect(localePath(localePath('/zh-TW/board/', 'en'), 'zh-TW')).toBe('/zh-TW/board/');
   });
 });
