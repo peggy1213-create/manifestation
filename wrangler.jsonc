@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clearpath",
+  "compatibility_date": "2026-11-21",
+
+  // Static assets only: `next build` with `output: 'export'` writes ./out, and
+  // Cloudflare serves it directly. There is deliberately no "main", so no
+  // Worker script runs — which is why this deploy has no D1, R2 or OAuth.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+  },
+}

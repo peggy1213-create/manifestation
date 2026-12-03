@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+/* Warm notebook (暖調筆記) — see CLAUDE.md "Design". */
+:root {
+  --ink: #2e2219;
+  --paper: #fbf4ea;
+  --paper-2: #f3e6d3;
+  --terracotta: #d9683c;
+  --terracotta-strong: #b4502a;
+  --honey: #f6c85f;
+  --kraft: #c9a27a;
+  /* Honey never inverts, so text on it keeps the light-mode ink in both modes.
+     On paper the swipe sits under the lower half of the glyphs, as a marker
+     does; on the dark paper it has to cover them, or the part above the swipe
+     would be dark ink on dark paper. */
+  --ink-on-honey: #2e2219;
+  --highlight-from: 45%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f3e9dc;
+    --paper: #17110c;
+    --paper-2: #221a13;
+    --terracotta: #e8835a;
+    --terracotta-strong: #f09a73;
+    --honey: #f6c85f;
+    --kraft: #6b5440;
+    --highlight-from: 0%;
+  }
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-strong: var(--terracotta-strong);
+  --color-honey: var(--honey);
+  --color-kraft: var(--kraft);
+  --font-sans: var(--font-noto-sans-tc), var(--font-inter), sans-serif;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  /* Faint kraft graph-paper grid. */
+  background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--kraft) 18%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--kraft) 18%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* Honey highlighter swipe, for one phrase at a time. */
+.highlight-honey {
+  background: linear-gradient(
+    to bottom,
+    transparent var(--highlight-from),
+    color-mix(in srgb, var(--honey) 70%, transparent) var(--highlight-from)
+  );
+  color: var(--ink-on-honey);
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta-strong);
+  outline-offset: 3px;
+}

@@ -5,6 +5,7 @@ A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users wr
 3-minute guided session, and record daily footprints on a 66-day path.
 
 ## Product rules (never break)
+
 - Evidence over magic. No "universe", "vibration", "attract" or brain-mechanism claims in copy.
 - Every outcome visualisation is followed by the obstacle and an if-then plan.
 - Process over outcome: rehearsal and vision board give most space to repeatable steps.
@@ -14,12 +15,32 @@ A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users wr
 - Self-help, not therapy. If text mentions self-harm, show 安心專線 1925 gently.
 
 ## Language
+
 - All user-facing copy in 繁體中文 (zh-TW), stored in messages/zh-TW.json via next-intl.
 - Use 顯化 / 願望, never 目標. Use 實現 not 達成, 小行動 not 任務, 記下今天 not 打卡,
   足跡 not 進度/KPI, 今天沒做到 not 失敗. In English copy never "goal", "target", "KPI", "achieve".
 - Code and database may use plain technical names (manifestations, checkins).
 
-## Stack (Cloudflare only)
+## MVP shape (what is actually built right now)
+
+The repo is currently ONE Next.js app at the root, exported as static files
+(`output: 'export'`) and served from Cloudflare as Worker static assets:
+
+- `src/app`, `src/components`, `src/core`, `src/storage`, `messages/`, `content/`, `docs/`
+- No server runtime, so there is no D1, no R2, no OAuth and no API route. What a person
+  writes stays in their browser (`src/storage`, localStorage).
+- Deployed by Cloudflare's Git integration (Workers Builds): `main` is production, every
+  other branch and PR gets its own preview URL. No Cloudflare API token in GitHub.
+  Setup steps: `docs/cloudflare-setup.md`.
+- GitHub Actions runs lint, typecheck, test and build only.
+
+The "Stack" section below is the target the app grows into. Moving there means adding
+`main` to `wrangler.jsonc`, switching to `@opennextjs/cloudflare` and dropping
+`output: 'export'`. Until then, read the stack and auth rules as the plan, not as the
+code: `packages/*`, Drizzle, D1 and the OAuth flow do not exist yet.
+
+## Stack (target, Cloudflare only)
+
 - pnpm + Turborepo monorepo
   - apps/web: Next.js (App Router) on Cloudflare Workers via @opennextjs/cloudflare,
     TypeScript strict, Tailwind
@@ -35,7 +56,8 @@ A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users wr
 - Content: MDX in apps/web/content/resources.
 - Tests: Vitest (packages, with Miniflare/workers pool for D1), Playwright for key flows.
 
-## Auth rules
+## Auth rules (target, not built yet)
+
 - Google is the only sign-in on the web; Sign in with Apple is added for iOS later.
 - Authorization code + PKCE (S256), state and nonce, all generated with crypto.getRandomValues
   and crypto.subtle. No auth libraries, no Node crypto.
@@ -46,6 +68,7 @@ A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users wr
 - Secrets (GOOGLE_CLIENT_SECRET, COOKIE_KEY) live in Wrangler secrets, never in code.
 
 ## Design: Warm notebook (暖調筆記)
+
 - ink #2E2219 (dark #F3E9DC), paper #FBF4EA (dark #17110C), paper-2 #F3E6D3 (dark #221A13)
 - terracotta #D9683C (dark #E8835A): path dots, tiles, marks, large headings only
 - terracotta-strong #B4502A (dark #F09A73): buttons with white text and links (passes AA)
@@ -55,6 +78,7 @@ A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users wr
 - Light and dark mode; 44px touch targets; visible focus; WCAG AA contrast
 
 ## Conventions
+
 - Small, reviewable changes. Explain the plan before large edits.
 - Domain logic goes in packages/core with unit tests, not in components.
 - Server components by default; client components only for interaction.
@@ -62,10 +86,12 @@ A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users wr
 - Mobile-first layouts; test at 375px and 1280px.
 
 ## Commands
-- pnpm dev | pnpm build | pnpm test | pnpm lint | pnpm e2e
-- pnpm preview (wrangler, Workers runtime locally) | pnpm deploy
-- wrangler d1 migrations apply clearpath --local | --remote
+
+- pnpm dev | pnpm build | pnpm test | pnpm lint | pnpm typecheck | pnpm e2e
+- pnpm preview (builds ./out and serves it with wrangler, as Cloudflare will)
+- Deploys happen on Cloudflare's side, from git. There is no `pnpm deploy`.
 
 ## Done means
-Build, lint and tests pass; it runs in the Workers runtime (pnpm preview), not only in Node;
+
+Build, lint, typecheck and tests pass; `pnpm preview` serves it the way Cloudflare will;
 no console errors; zh-TW copy only; works in light and dark at 375px.
