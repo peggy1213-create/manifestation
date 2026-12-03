@@ -15,6 +15,9 @@
      would be dark ink on dark paper. */
   --ink-on-honey: #2e2219;
   --highlight-from: 45%;
+  /* Text on a terracotta-strong fill. The accent is dark on paper and light on
+     dark paper, so the text on it has to flip the other way to keep AA. */
+  --text-on-accent: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,6 +30,7 @@
     --honey: #f6c85f;
     --kraft: #6b5440;
     --highlight-from: 0%;
+    --text-on-accent: #2e2219;
   }
 }
 
@@ -37,6 +41,7 @@
   --color-terracotta: var(--terracotta);
   --color-terracotta-strong: var(--terracotta-strong);
   --color-honey: var(--honey);
+  --color-on-accent: var(--text-on-accent);
   --color-kraft: var(--kraft);
   --font-sans: var(--font-noto-sans-tc), var(--font-inter), sans-serif;
 }

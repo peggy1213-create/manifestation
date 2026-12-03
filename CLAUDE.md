@@ -1,6 +1,6 @@
 # Clear Path (顯化)
 
-A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users write a 顯化 with WOOP
+A science-based manifestation (顯化) web app, zh-TW first and English alongside it. Users write a 顯化 with WOOP
 (Wish, Outcome, Obstacle, Plan), build a process-first vision board (顯化板), rehearse it in a
 3-minute guided session, and record daily footprints on a 66-day path.
 
@@ -12,13 +12,24 @@ A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users wr
 - Kind tracking: missed days are neutral grey. No streak shaming, no countdowns, no guilt copy.
 - Private by default. Note text and photos never leave our own Cloudflare account.
 - No third-party analytics or tracking scripts. Metrics come from our own D1 data.
-- Self-help, not therapy. If text mentions self-harm, show 安心專線 1925 gently.
+- Self-help, not therapy. If text mentions self-harm, show the crisis resource for the
+  reader's locale gently (src/core/safety.ts). Never hardcode one country's number: 安心專線
+  1925 is right in zh-TW and useless to a reader in Berlin. Add a region's resource there
+  before shipping the app to that region.
 
 ## Language
 
-- All user-facing copy in 繁體中文 (zh-TW), stored in messages/zh-TW.json via next-intl.
-- Use 顯化 / 願望, never 目標. Use 實現 not 達成, 小行動 not 任務, 記下今天 not 打卡,
-  足跡 not 進度/KPI, 今天沒做到 not 失敗. In English copy never "goal", "target", "KPI", "achieve".
+- Two first-class locales: zh-TW and en. Neither is a machine translation of the other.
+  Copy lives in messages/<locale>.json and is read through next-intl. Routes are
+  /zh-TW/... and /en/...; `/` picks by the browser's language. Locales are listed in
+  src/i18n/routing.ts, with matchLocale unit tested.
+- Adding a key means adding it to every locale in the same change. A missing key is a bug.
+- zh-TW: use 顯化 / 願望, never 目標. 實現 not 達成, 小行動 not 任務, 記下今天 not 打卡,
+  足跡 not 進度/KPI, 今天沒做到 not 失敗.
+- English: never "goal", "target", "KPI", "achieve". Avoid "manifestation" too — in English
+  it reads as law-of-attraction, which the first product rule rejects. Describe what the app
+  does: a wish, what gets in the way, an if-then plan, a small step today, footprints behind
+  you. The English product name is undecided, so copy does not lean on one.
 - Code and database may use plain technical names (manifestations, checkins).
 
 ## MVP shape (what is actually built right now)
@@ -26,7 +37,8 @@ A science-based manifestation (顯化) web app for Taiwan, zh-TW first. Users wr
 The repo is currently ONE Next.js app at the root, exported as static files
 (`output: 'export'`) and served from Cloudflare as Worker static assets:
 
-- `src/app`, `src/components`, `src/core`, `src/storage`, `messages/`, `content/`, `docs/`
+- `src/app/[locale]`, `src/components`, `src/core`, `src/storage`, `src/i18n`, `messages/`,
+  `content/`, `docs/`. Both locale trees are written out at build time.
 - No server runtime, so there is no D1, no R2, no OAuth and no API route. What a person
   writes stays in their browser (`src/storage`, localStorage).
 - Deployed by Cloudflare's Git integration (Workers Builds): `main` is production, every
@@ -84,6 +96,11 @@ code: `packages/*`, Drizzle, D1 and the OAuth flow do not exist yet.
 - Server components by default; client components only for interaction.
 - Every data access function takes userId; add a test that user B cannot read user A's data.
 - Mobile-first layouts; test at 375px and 1280px.
+- Readers are worldwide and pages are prerendered once, so there is no server-side "today".
+  Any calendar-day logic uses the viewer's own zone via src/core/today.ts. Never assume
+  Asia/Taipei, and never derive a day from a UTC timestamp.
+- A colour that inverts between light and dark cannot carry fixed text on it. Use the
+  --text-on-accent and --ink-on-honey tokens rather than text-white, or dark mode fails AA.
 
 ## Commands
 
@@ -94,4 +111,4 @@ code: `packages/*`, Drizzle, D1 and the OAuth flow do not exist yet.
 ## Done means
 
 Build, lint, typecheck and tests pass; `pnpm preview` serves it the way Cloudflare will;
-no console errors; zh-TW copy only; works in light and dark at 375px.
+no console errors; every string present in both locales; works in light and dark at 375px.

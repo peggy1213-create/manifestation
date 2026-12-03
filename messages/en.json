@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "Clear Path",
+    "description": "Write down a wish, plan for what gets in the way, and practise it a little each day."
+  },
+  "placeholder": {
+    "headline": "Your path. Starting soon.",
+    "note": "A quiet place to write a wish, name the obstacle, and practise the steps."
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch to {language}"
+  }
+}

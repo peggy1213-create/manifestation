@@ -12,7 +12,7 @@ export default defineConfig({
   },
   test: {
     // Domain logic only. Pages and components are covered by Playwright.
-    include: ['src/core/**/*.test.ts', 'src/storage/**/*.test.ts'],
+    include: ['src/core/**/*.test.ts', 'src/storage/**/*.test.ts', 'src/i18n/**/*.test.ts'],
     environment: 'node',
   },
 });

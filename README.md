@@ -1,6 +1,6 @@
 # Clear Path (顯化)
 
-A science-based manifestation (顯化) web app for Taiwan, zh-TW first. See
+A science-based manifestation (顯化) web app, zh-TW first with English alongside it. See
 [`CLAUDE.md`](./CLAUDE.md) for the product rules, language rules and design that every
 change follows.
 
@@ -46,17 +46,29 @@ once.
 ## Layout
 
 ```
-src/app/         routes and layout (server components by default)
-src/components/  React components
-src/core/        pure domain logic: WOOP, the 66-day path. No React. Unit tested.
-src/storage/     data access. Every function takes a userId and scopes by it.
-messages/        zh-TW copy, read through next-intl
-content/         MDX resources
-docs/            notes, including docs/prototype/ and the Cloudflare setup
-e2e/             Playwright specs
+src/app/[locale]/  routes and layout, one tree per locale
+src/app/page.tsx   `/` — picks a locale from the browser and redirects
+src/components/    React components
+src/core/          pure domain logic: WOOP, the 66-day path, the viewer's today,
+                   per-locale crisis resources. No React. Unit tested.
+src/storage/       data access. Every function takes a userId and scopes by it.
+src/i18n/          the locale list, matching, and the next-intl request config
+messages/          zh-TW.json and en.json, read through next-intl
+content/           MDX resources
+docs/              notes, including docs/prototype/ and the Cloudflare setup
+e2e/               Playwright specs
 ```
 
 Domain logic belongs in `src/core` with tests, never in a component.
+
+## Languages
+
+`/zh-TW/` and `/en/` are both written out at build time; `/` reads the browser's language
+and redirects, since a static export has no server to negotiate `Accept-Language`. Add a
+locale in `src/i18n/routing.ts` and a `messages/<locale>.json` to match.
+
+Readers are worldwide, so nothing may assume a timezone: calendar-day logic goes through
+`src/core/today.ts`, which works in the viewer's own zone.
 
 ## Deployment
 

@@ -6,5 +6,9 @@
   "placeholder": {
     "headline": "顯化。即將開始。",
     "note": "這裡正在準備一個以過程為主的顯化練習空間。"
+  },
+  "language": {
+    "label": "語言",
+    "switchTo": "切換到 {language}"
   }
 }

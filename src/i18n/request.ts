@@ -1,16 +1,17 @@
 import { getRequestConfig } from 'next-intl/server';
-import messages from '../../messages/zh-TW.json';
+import { defaultLocale, isLocale } from './routing';
 
-/**
- * zh-TW is the only locale, so there is no locale segment in the route and no
- * negotiation. Keeping the config here means copy still lives in
- * messages/zh-TW.json and is reached through next-intl, as CLAUDE.md requires.
- */
-export const locale = 'zh-TW';
-export const timeZone = 'Asia/Taipei';
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale;
+  const locale = isLocale(requested) ? requested : defaultLocale;
 
-export default getRequestConfig(async () => ({
-  locale,
-  timeZone,
-  messages,
-}));
+  return {
+    locale,
+    // Deliberately not a fixed zone. Pages are prerendered once and served to
+    // every country, so anything date-shaped must be worked out in the
+    // viewer's own zone on the client — see src/core/today.ts. Leaving this
+    // as UTC keeps the prerendered output the same for everyone.
+    timeZone: 'UTC',
+    messages: (await import(`../../messages/${locale}.json`)).default,
+  };
+});
