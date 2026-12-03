@@ -22,7 +22,10 @@ const variants: Record<ButtonVariant, string> = {
 export function buttonClasses(variant: ButtonVariant = 'primary', extra = ''): string {
   return [
     'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-base',
-    'transition-opacity disabled:cursor-not-allowed disabled:opacity-50',
+    // Tailwind v4's preflight gives buttons `cursor: default`, so without this
+    // every button on the site reads as inert: the pointer never changes and
+    // nothing says it can be pressed.
+    'cursor-pointer transition-opacity disabled:cursor-not-allowed disabled:opacity-50',
     variants[variant],
     extra,
   ]
