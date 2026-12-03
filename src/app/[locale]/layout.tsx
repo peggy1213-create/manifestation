@@ -4,6 +4,7 @@ import { Inter, Noto_Sans_TC } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { LanguageSwitcher } from '@/components/language-switcher';
+import { ViewerTimeZone } from '@/components/viewer-time-zone';
 import { isLocale, locales } from '@/i18n/routing';
 import '../globals.css';
 
@@ -56,8 +57,10 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <body className={`${notoSansTC.variable} ${inter.variable} font-sans antialiased`}>
         <NextIntlClientProvider messages={messages}>
-          {children}
-          <LanguageSwitcher current={locale} />
+          <ViewerTimeZone locale={locale}>
+            {children}
+            <LanguageSwitcher current={locale} />
+          </ViewerTimeZone>
         </NextIntlClientProvider>
       </body>
     </html>

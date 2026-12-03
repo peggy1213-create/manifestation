@@ -7,10 +7,11 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    // Deliberately not a fixed zone. Pages are prerendered once and served to
-    // every country, so anything date-shaped must be worked out in the
-    // viewer's own zone on the client — see src/core/today.ts. Leaving this
-    // as UTC keeps the prerendered output the same for everyone.
+    // The prerender has no viewer, so it uses UTC and every page is identical
+    // for everyone. ViewerTimeZone then re-provides the viewer's real zone in
+    // the browser, which is what dates are actually read in. Keep this value
+    // in step with SERVER_FALLBACK in src/components/viewer-time-zone.tsx, or
+    // the first client render will not match the prerendered HTML.
     timeZone: 'UTC',
     messages: (await import(`../../messages/${locale}.json`)).default,
   };

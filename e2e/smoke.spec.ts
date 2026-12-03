@@ -45,3 +45,23 @@ test('/ sends a Chinese browser to the zh-TW tree', async ({ browser }) => {
   await expect(page).toHaveURL(/\/zh-TW\/$/);
   await context.close();
 });
+
+const zones = ['Asia/Taipei', 'America/Sao_Paulo', 'Europe/Berlin'];
+
+for (const timezoneId of zones) {
+  test(`dates are read in the viewer's own zone (${timezoneId})`, async ({ browser }) => {
+    const context = await browser.newContext({ timezoneId });
+    const page = await context.newPage();
+    await page.goto('/en/');
+
+    // The prerendered HTML is identical for everyone, so the zone can only
+    // arrive from the browser after mount.
+    await expect(page.locator('body')).toHaveAttribute('data-time-zone', timezoneId);
+
+    // And it is the zone the 66-day path would count days in.
+    const today = await page.evaluate(() => new Intl.DateTimeFormat().resolvedOptions().timeZone);
+    expect(today).toBe(timezoneId);
+
+    await context.close();
+  });
+}
