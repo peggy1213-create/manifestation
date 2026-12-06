@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { TodayPanel } from '@/components/today-panel';
 import { Button, EmptyState } from '@/components/ui';
-import { isLocale } from '@/i18n/routing';
+import { defaultLocale, isLocale } from '@/i18n/routing';
 
 /** 今天 — the page someone opens most days. */
 export default async function Today({ params }: { params: Promise<{ locale: string }> }) {
@@ -16,12 +17,18 @@ export default async function Today({ params }: { params: Promise<{ locale: stri
         <p className="text-ink/70 mt-1">{t('lead')}</p>
       </div>
 
-      {/* Nothing is stored yet in this build, so every tab starts here. */}
-      <EmptyState
-        title={t('emptyTitle')}
-        body={t('emptyBody')}
-        action={<Button disabled>{t('emptyAction')}</Button>}
-        note={tApp('notReady')}
+      {/* There is no way to write a 顯化 down yet, so most readers see the
+          empty state. Once storage holds one, its rehearsal is here. */}
+      <TodayPanel
+        locale={isLocale(locale) ? locale : defaultLocale}
+        empty={
+          <EmptyState
+            title={t('emptyTitle')}
+            body={t('emptyBody')}
+            action={<Button disabled>{t('emptyAction')}</Button>}
+            note={tApp('notReady')}
+          />
+        }
       />
     </div>
   );

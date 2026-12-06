@@ -19,7 +19,72 @@
     "lead": "先看一眼過程，再記下今天的一小步。",
     "emptyTitle": "還沒有顯化",
     "emptyBody": "寫下一個願望、最好的結果、心裡會遇到的阻礙，和一句「如果…就…」。",
-    "emptyAction": "寫下第一個顯化"
+    "emptyAction": "寫下第一個顯化",
+    "rehearse": "開始三分鐘演練"
+  },
+  "rehearse": {
+    "title": "三分鐘演練",
+    "lead": "用你自己的話，走過一次過程。",
+    "start": "開始",
+    "intro": "三分鐘，五個段落：安頓、你的為什麼、遇見障礙、演練過程、鎖定計畫。",
+    "stepOf": "第 {step} 步，共 {total} 步",
+    "remaining": "{seconds} 秒",
+    "remainingLabel": "這一步剩下的時間",
+    "progressLabel": "演練進度",
+    "regionLabel": "三分鐘演練",
+    "escHint": "按 Esc 可以離開。",
+    "controls": {
+      "back": "上一步",
+      "next": "下一步",
+      "pause": "暫停",
+      "resume": "繼續",
+      "stop": "結束"
+    },
+    "steps": {
+      "settle": {
+        "name": "安頓",
+        "prompt": "先坐穩，把呼吸放慢。"
+      },
+      "why": {
+        "name": "你的為什麼",
+        "prompt": "你想要的是這個："
+      },
+      "obstacle": {
+        "name": "遇見障礙",
+        "prompt": "心裡會遇到的，是這個："
+      },
+      "process": {
+        "name": "演練過程",
+        "prompt": "我看見自己：",
+        "position": "第 {index} 個小行動，共 {total} 個"
+      },
+      "plan": {
+        "name": "鎖定計畫",
+        "prompt": "把這一句留在身上："
+      }
+    },
+    "breath": {
+      "label": "呼吸節奏",
+      "in": "吸氣",
+      "out": "吐氣"
+    },
+    "ifThen": "如果{cue}，就{action}。",
+    "finish": {
+      "name": "演練完成",
+      "title": "三分鐘走完了",
+      "added": "一顆琥珀色彈珠放進罐子了。",
+      "already": "今天的琥珀色彈珠已經在罐子裡了。",
+      "count": "罐子裡有 {count} 顆彈珠",
+      "jarLabel": "這個顯化的罐子，裡面有 {count} 顆彈珠",
+      "again": "再走一次",
+      "back": "回到今天"
+    },
+    "missing": {
+      "title": "這裡還沒有可以演練的顯化",
+      "body": "先寫下一個願望、最好的結果、心裡會遇到的阻礙，和一句「如果…就…」。",
+      "back": "回到今天"
+    },
+    "loading": "正在打開…"
   },
   "board": {
     "title": "顯化板",

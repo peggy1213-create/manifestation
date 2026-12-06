@@ -1,13 +1,14 @@
-import type { Checkin, ClearPathStore, KeyValueStorage, Manifestation } from './types';
+import type { Checkin, ClearPathStore, KeyValueStorage, Manifestation, Marble } from './types';
 
 const KEY = 'clearpath/v1';
 
 interface Snapshot {
   manifestations: Manifestation[];
   checkins: Checkin[];
+  marbles: Marble[];
 }
 
-const empty: Snapshot = { manifestations: [], checkins: [] };
+const empty: Snapshot = { manifestations: [], checkins: [], marbles: [] };
 
 function read(storage: KeyValueStorage): Snapshot {
   const raw = storage.getItem(KEY);
@@ -15,10 +16,12 @@ function read(storage: KeyValueStorage): Snapshot {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return empty;
-    const { manifestations, checkins } = parsed as Partial<Snapshot>;
+    const { manifestations, checkins, marbles } = parsed as Partial<Snapshot>;
     return {
       manifestations: Array.isArray(manifestations) ? manifestations : [],
       checkins: Array.isArray(checkins) ? checkins : [],
+      // Added after the first release, so a snapshot written before it has none.
+      marbles: Array.isArray(marbles) ? marbles : [],
     };
   } catch {
     // Corrupt or hand-edited storage must not take the app down.
@@ -62,6 +65,7 @@ export function createLocalStore(storage: KeyValueStorage): ClearPathStore {
       write(storage, {
         manifestations: snapshot.manifestations.filter((record) => record.id !== id),
         checkins: snapshot.checkins.filter((record) => record.manifestationId !== id),
+        marbles: snapshot.marbles.filter((record) => record.manifestationId !== id),
       });
     },
     async listCheckins(userId, manifestationId) {
@@ -75,6 +79,20 @@ export function createLocalStore(storage: KeyValueStorage): ClearPathStore {
       const snapshot = read(storage);
       const others = snapshot.checkins.filter((existing) => existing.id !== record.id);
       write(storage, { ...snapshot, checkins: [...others, record] });
+    },
+    async listMarbles(userId, manifestationId) {
+      return read(storage)
+        .marbles.filter(
+          (record) => record.userId === userId && record.manifestationId === manifestationId,
+        )
+        .sort((a, b) => a.date.localeCompare(b.date));
+    },
+    async recordMarble(record) {
+      const snapshot = read(storage);
+      // Same id, same day: the second rehearsal of a day replaces the first
+      // rather than adding a marble beside it.
+      const others = snapshot.marbles.filter((existing) => existing.id !== record.id);
+      write(storage, { ...snapshot, marbles: [...others, record] });
     },
   };
 }

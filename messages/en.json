@@ -19,7 +19,72 @@
     "lead": "Look at the steps first, then write down the one you took today.",
     "emptyTitle": "Nothing written down yet",
     "emptyBody": "Write a wish, the best realistic outcome, the obstacle inside you, and one if-then line.",
-    "emptyAction": "Write your first wish"
+    "emptyAction": "Write your first wish",
+    "rehearse": "Start the three-minute rehearsal"
+  },
+  "rehearse": {
+    "title": "Three-minute rehearsal",
+    "lead": "Walk through it once, in your own words.",
+    "start": "Begin",
+    "intro": "Three minutes, five parts: settle, why this matters, meeting the obstacle, rehearsing the steps, locking in the plan.",
+    "stepOf": "Part {step} of {total}",
+    "remaining": "{seconds}s",
+    "remainingLabel": "Time left in this part",
+    "progressLabel": "Rehearsal progress",
+    "regionLabel": "Three-minute rehearsal",
+    "escHint": "Press Esc to leave.",
+    "controls": {
+      "back": "Back",
+      "next": "Next",
+      "pause": "Pause",
+      "resume": "Carry on",
+      "stop": "Stop"
+    },
+    "steps": {
+      "settle": {
+        "name": "Settle",
+        "prompt": "Sit however you are, and let the breath slow down."
+      },
+      "why": {
+        "name": "Why this matters",
+        "prompt": "This is what you want:"
+      },
+      "obstacle": {
+        "name": "Meeting the obstacle",
+        "prompt": "This is what gets in the way, inside you:"
+      },
+      "process": {
+        "name": "Rehearsing the steps",
+        "prompt": "I see myself doing this:",
+        "position": "Step {index} of {total}"
+      },
+      "plan": {
+        "name": "Locking in the plan",
+        "prompt": "Keep this one line with you:"
+      }
+    },
+    "breath": {
+      "label": "Breathing",
+      "in": "Breathe in",
+      "out": "Breathe out"
+    },
+    "ifThen": "If {cue}, I {action}.",
+    "finish": {
+      "name": "Done",
+      "title": "That was the three minutes",
+      "added": "An amber marble goes into the jar.",
+      "already": "Today's amber marble is already in the jar.",
+      "count": "{count} marbles in the jar",
+      "jarLabel": "The jar for this wish, holding {count} marbles",
+      "again": "Walk through it again",
+      "back": "Back to today"
+    },
+    "missing": {
+      "title": "Nothing here to rehearse yet",
+      "body": "Write a wish, the best realistic outcome, the obstacle inside you, and one if-then line.",
+      "back": "Back to today"
+    },
+    "loading": "Opening…"
   },
   "board": {
     "title": "Board",

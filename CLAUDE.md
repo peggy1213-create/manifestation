@@ -41,6 +41,10 @@ The repo is currently ONE Next.js app at the root, exported as static files
   `content/`, `docs/`. Both locale trees are written out at build time.
 - No server runtime, so there is no D1, no R2, no OAuth and no API route. What a person
   writes stays in their browser (`src/storage`, localStorage).
+- `/<locale>/app/<id>/rehearse` is the three-minute rehearsal. With no server the build
+  has to know every path it writes, so a 顯化 takes an id from a fixed pool
+  (`src/core/local-ids.ts`) and the export writes one page per id. The pool goes when a
+  Worker and D1 arrive.
 - Deployed by Cloudflare's Git integration (Workers Builds): `main` is production, every
   other branch and PR gets its own preview URL. No Cloudflare API token in GitHub.
   Setup steps: `docs/cloudflare-setup.md`.
