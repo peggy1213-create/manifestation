@@ -26,3 +26,15 @@ export function daysBetween(from: IsoDate, to: IsoDate): number {
 export function addDays(date: IsoDate, days: number): IsoDate {
   return new Date(toUtcTime(date) + days * MS_PER_DAY).toISOString().slice(0, 10);
 }
+
+/**
+ * A calendar day as a Date pinned to UTC midnight, for Intl formatting.
+ *
+ * An IsoDate is already the day it is *where the reader is* — todayIn() made it
+ * that way. Handing it to a formatter set to the reader's own zone would
+ * convert it a second time, and 2026-12-06 in Auckland would come back as the
+ * 5th. So a stored day is always formatted in UTC: no conversion, no drift.
+ */
+export function toUtcDate(date: IsoDate): Date {
+  return new Date(toUtcTime(date));
+}

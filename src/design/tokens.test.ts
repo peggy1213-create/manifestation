@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { marbleKinds, marbleOpacity } from '@/core/marbles';
 import { AA_LARGE, AA_NON_TEXT, AA_TEXT, contrastRatio, mix } from './contrast';
 
 /**
@@ -96,5 +97,40 @@ describe.each(modes)('$name mode', ({ tokens }) => {
 
   it('shows the focus ring against paper', () => {
     expect(contrastRatio(accent, paper)).toBeGreaterThanOrEqual(AA_NON_TEXT);
+  });
+
+  describe('the marble jar', () => {
+    const glass = tokens['--jar-glass']!;
+    const edge = tokens['--marble-edge']!;
+    // Blended the way they are drawn: a rehearsal marble is translucent, so
+    // what has to pass is the colour over the glass, not the token on its own.
+    const fills = marbleKinds.map((kind) =>
+      mix(tokens[`--marble-${kind}`]!, glass, marbleOpacity[kind]),
+    );
+
+    it('draws the ink line round a marble in both modes, so it never inverts', () => {
+      expect(edge).toBe('#2e2219');
+    });
+
+    it('keeps every marble discernible from the glass', () => {
+      // Either the fill carries it, as on dark paper, or the ink line does, as
+      // on paper, where honey and amber are far too light to read on their own.
+      for (const fill of fills) {
+        const best = Math.max(contrastRatio(fill, glass), contrastRatio(edge, glass));
+        expect(best).toBeGreaterThanOrEqual(AA_NON_TEXT);
+      }
+    });
+
+    it('keeps the white dot that says "this one has a note" visible on every marble', () => {
+      // The dot is ringed in --marble-edge, which is what has to read: plain
+      // white on honey is 1.6:1.
+      for (const fill of fills) {
+        expect(contrastRatio(edge, fill)).toBeGreaterThanOrEqual(AA_NON_TEXT);
+      }
+    });
+
+    it('reads the counts line and the labels on the glass', () => {
+      expect(contrastRatio(ink, glass)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
   });
 });

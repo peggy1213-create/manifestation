@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import type { Locale } from '@/i18n/routing';
@@ -40,6 +41,14 @@ export async function AppShell({
       <footer className="mx-auto w-full max-w-xl px-5 pb-28">
         <p className="border-kraft/50 text-ink/70 border-t pt-4 text-sm">{footer('practice')}</p>
         <p className="text-ink/70 text-sm">{footer('privacy')}</p>
+        {/* Settings is quiet on purpose: the sound, and the backup reminder.
+            Nobody opens this app to go there, so it does not take a tab. */}
+        <Link
+          href={`/${locale}/settings/`}
+          className="text-terracotta-strong mt-2 inline-block text-sm underline"
+        >
+          {t('settings')}
+        </Link>
       </footer>
 
       <BottomTabs tabs={tabs} label={t('label')} locale={locale} />

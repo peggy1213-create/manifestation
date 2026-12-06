@@ -1,27 +1,13 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Button, EmptyState } from '@/components/ui';
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
+import { ShelfScreen } from '@/components/shelf-screen';
 import { isLocale } from '@/i18n/routing';
 
-/** 罐子架 — one jar per 顯化, holding the footprints behind you. */
+/** 罐子架 — one jar per 顯化, and every jar it has already filled. */
 export default async function Jars({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  if (isLocale(locale)) setRequestLocale(locale);
-  const t = await getTranslations('jars');
-  const tApp = await getTranslations('app');
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
 
-  return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-terracotta text-3xl font-bold">{t('title')}</h1>
-        <p className="text-ink/70 mt-1">{t('lead')}</p>
-      </div>
-
-      <EmptyState
-        title={t('emptyTitle')}
-        body={t('emptyBody')}
-        action={<Button disabled>{t('emptyAction')}</Button>}
-        note={tApp('notReady')}
-      />
-    </div>
-  );
+  return <ShelfScreen locale={locale} />;
 }

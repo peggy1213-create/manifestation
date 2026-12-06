@@ -8,7 +8,8 @@
     "label": "Main navigation",
     "today": "Today",
     "board": "Board",
-    "jars": "Shelf"
+    "jars": "Shelf",
+    "settings": "Settings"
   },
   "footer": {
     "practice": "A self-practice tool, not therapy",
@@ -17,9 +18,14 @@
   "today": {
     "title": "Today",
     "lead": "Look at the steps first, then write down the one you took today.",
+    "loading": "Opening the jar…",
     "emptyTitle": "Nothing written down yet",
     "emptyBody": "Write a wish, the best realistic outcome, the obstacle inside you, and one if-then line.",
-    "emptyAction": "Write your first wish"
+    "emptyAction": "Write your first wish",
+    "ifThen": "If {cue}, <mark>then {action}.</mark>",
+    "inJar": "{count, plural, =0 {Nothing in the jar yet} one {# marble in the jar} other {# marbles in the jar}}",
+    "another": "Write another one",
+    "noRoom": "This device has no jar space left. Save a backup, then delete a wish you have stopped practising."
   },
   "board": {
     "title": "Board",
@@ -31,9 +37,14 @@
   "jars": {
     "title": "Shelf",
     "lead": "One wish is one jar, and the days behind you are the footprints in it.",
+    "loading": "Bringing out the jars…",
     "emptyTitle": "No jars on the shelf yet",
     "emptyBody": "Start a wish and the first jar appears here.",
-    "emptyAction": "Open a new jar"
+    "emptyAction": "Open a new jar",
+    "unnamed": "Jar {jar}",
+    "held": "{count, plural, =0 {Empty} one {# marble inside} other {# marbles inside}}",
+    "sealedOn": "Lid on {date}",
+    "openJar": "Still filling — open it"
   },
   "language": {
     "label": "Language",
@@ -117,6 +128,116 @@
       "buttonSecondary": "Not now",
       "buttonGhost": "Change it",
       "buttonDisabled": "Not ready to save"
+    }
+  },
+  "jar": {
+    "loading": "Opening the jar…",
+    "notHere": "This jar is not on this device",
+    "notHereBody": "A jar only exists on the device it was written on. Go back to Today and see what is on the shelf.",
+    "notHereAction": "Back to Today",
+    "ifThen": "If {cue}, <mark>then {action}.</mark>",
+    "counts": "{total, plural, one {# marble} other {# marbles}} in the jar: {parts}",
+    "countsSeparator": ", ",
+    "countsPart": {
+      "promise": "{count, plural, one {# kept} other {# kept}}",
+      "practice": "{count, plural, one {# practice card} other {# practice cards}}",
+      "rehearsal": "{count, plural, one {# rehearsal} other {# rehearsals}}"
+    },
+    "countsEmpty": "The jar is empty, waiting for its first marble.",
+    "promiseLine": "Every time you keep a small promise to yourself, a marble goes in.",
+    "dropped": "{count, plural, one {# marble goes in} other {# marbles go in}} — {total} in the jar now.",
+    "sealed": "Jar {jar} has its lid on and is on the shelf.",
+    "start": "Start today's practice",
+    "shortcut": "I already took my small step today",
+    "fullBody": "This jar is full. Give it a name and the lid goes on.",
+    "legend": {
+      "promise": "small step kept",
+      "practice": "practice card",
+      "rehearsal": "rehearsal",
+      "note": "has a line written on it"
+    },
+    "marble": {
+      "label": "{date}, {kind}",
+      "labelWithNote": "{date}, {kind}, note: {note}",
+      "noNote": "Nothing written on this one."
+    },
+    "ritual": {
+      "practiceTitle": "Today's practice card",
+      "practiceLead": "Read it once. There is nothing to memorise.",
+      "planLabel": "Your if-then line",
+      "obstacleLabel": "The obstacle inside you",
+      "next": "Read it",
+      "promiseTitle": "Did you keep your small promise to yourself today?",
+      "stepsLabel": "Tap the ones you did, or none of them.",
+      "did": "I did",
+      "didNot": "I didn't today",
+      "noteTitle": "Want to write a line?",
+      "noteLabel": "Today's line",
+      "noteHint": "Skip it and drop the marble in. Nobody else sees this.",
+      "notePlaceholder": "Only ten minutes today, but I sat down.",
+      "drop": "Drop it in",
+      "later": "Not yet — later"
+    },
+    "seal": {
+      "title": "The jar is full",
+      "body": "Jar {jar} is full. Give it a name; once the lid is on it stands on the shelf with every marble still in it.",
+      "labelField": "Give this jar a name",
+      "labelHint": "Leave it blank and the shelf calls it by its number.",
+      "labelPlaceholder": "The thirty days I started writing again",
+      "confirm": "Lid on, start a new jar",
+      "confirmShort": "Put the lid on this jar",
+      "later": "Let me look a moment"
+    },
+    "backup": {
+      "title": "Save a backup file?",
+      "body": "What you write is only on this device. Clear the browser and the jar goes with it. A backup file is saved to your own computer and sent nowhere.",
+      "action": "Save a backup file",
+      "dismiss": "Got it, not now"
+    }
+  },
+  "start": {
+    "title": "Write down a wish",
+    "wish": "Wish",
+    "wishHint": "One sentence, in your own words.",
+    "wishPlaceholder": "Write for thirty focused minutes each morning",
+    "outcome": "The best realistic outcome",
+    "outcomeHint": "When it comes true, what is the best moment of it?",
+    "outcomePlaceholder": "The morning it is finished, the tea is still hot.",
+    "obstacle": "The obstacle inside you",
+    "obstacleHint": "The catch in you, not anyone else's fault.",
+    "obstaclePlaceholder": "The moment I sit down I want to check messages.",
+    "cue": "If… (a time, a place, a situation)",
+    "cueHint": "The more specific, the easier it is to notice.",
+    "cuePlaceholder": "I sit at the desk at seven",
+    "action": "then… (one small step)",
+    "actionHint": "Small enough to be certain of today.",
+    "actionPlaceholder": "write for ten minutes",
+    "save": "Open a jar",
+    "cancel": "Not now",
+    "error": {
+      "empty": "Still empty — one line is enough",
+      "tooLong": "A little long. Keep the sentence that matters most"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "lead": "Sound, and your own backup file.",
+    "loading": "Reading your settings…",
+    "sound": {
+      "title": "The sound a marble makes",
+      "body": "A soft glass clink as a marble lands in the jar.",
+      "label": "Play a sound when a marble goes in"
+    },
+    "backup": {
+      "title": "Backup file",
+      "body": "What you write stays on this device and is sent nowhere. A backup is a file on your own computer.",
+      "write": "Save a backup file",
+      "restore": "Restore from a backup file",
+      "never": "There has never been a backup.",
+      "stale": "The last backup was {days} days ago.",
+      "last": "Last backup: {date}",
+      "restored": "Restored. The jars are back.",
+      "unreadable": "That file does not look like one saved here. Nothing was changed."
     }
   }
 }

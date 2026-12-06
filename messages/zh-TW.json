@@ -8,7 +8,8 @@
     "label": "主要導覽",
     "today": "今天",
     "board": "顯化板",
-    "jars": "罐子架"
+    "jars": "罐子架",
+    "settings": "設定"
   },
   "footer": {
     "practice": "這是自我練習工具，不是心理治療",
@@ -17,9 +18,14 @@
   "today": {
     "title": "今天",
     "lead": "先看一眼過程，再記下今天的一小步。",
+    "loading": "正在打開罐子…",
     "emptyTitle": "還沒有顯化",
     "emptyBody": "寫下一個願望、最好的結果、心裡會遇到的阻礙，和一句「如果…就…」。",
-    "emptyAction": "寫下第一個顯化"
+    "emptyAction": "寫下第一個顯化",
+    "ifThen": "如果{cue}，<mark>就{action}。</mark>",
+    "inJar": "罐子裡有 {count} 顆彈珠",
+    "another": "再寫一個顯化",
+    "noRoom": "這台裝置上的罐子位子都用完了。先備份，再刪掉一個不再練的顯化。"
   },
   "board": {
     "title": "顯化板",
@@ -31,9 +37,14 @@
   "jars": {
     "title": "罐子架",
     "lead": "一個顯化是一個罐子，走過的日子就是裡面的足跡。",
+    "loading": "正在搬出罐子…",
     "emptyTitle": "架上還沒有罐子",
     "emptyBody": "開始一個顯化，這裡就會出現第一個罐子。",
-    "emptyAction": "開一個新罐子"
+    "emptyAction": "開一個新罐子",
+    "unnamed": "第 {jar} 罐",
+    "held": "{count, plural, =0 {還是空的} other {裡面有 # 顆彈珠}}",
+    "sealedOn": "{date} 蓋上",
+    "openJar": "還在收集中，打開看看"
   },
   "language": {
     "label": "語言",
@@ -117,6 +128,116 @@
       "buttonSecondary": "先不要",
       "buttonGhost": "改一下",
       "buttonDisabled": "還不能存"
+    }
+  },
+  "jar": {
+    "loading": "正在打開罐子…",
+    "notHere": "這個罐子不在這台裝置上",
+    "notHereBody": "罐子只存在寫下它的那台裝置裡。回到今天，看看架上有什麼。",
+    "notHereAction": "回到今天",
+    "ifThen": "如果{cue}，<mark>就{action}。</mark>",
+    "counts": "罐子裡有 {total} 顆彈珠：{parts}",
+    "countsSeparator": "、",
+    "countsPart": {
+      "promise": "{count} 次做到",
+      "practice": "{count} 張練習卡",
+      "rehearsal": "{count} 次演練"
+    },
+    "countsEmpty": "罐子還是空的，等第一顆彈珠。",
+    "promiseLine": "每一次做到對自己的小承諾，就放進一顆彈珠。",
+    "dropped": "放進 {count} 顆彈珠，罐子裡現在有 {total} 顆。",
+    "sealed": "第 {jar} 罐已經蓋上，放到罐子架了。",
+    "start": "開始今天的練習",
+    "shortcut": "我已經做到今天的小行動",
+    "fullBody": "這個罐子滿了，給它一個名字就可以蓋上。",
+    "legend": {
+      "promise": "做到小行動",
+      "practice": "練習卡",
+      "rehearsal": "演練",
+      "note": "有寫下一句話"
+    },
+    "marble": {
+      "label": "{date}，{kind}",
+      "labelWithNote": "{date}，{kind}，筆記：{note}",
+      "noNote": "這顆彈珠沒有筆記。"
+    },
+    "ritual": {
+      "practiceTitle": "今天的練習卡",
+      "practiceLead": "念一次就好，不用背起來。",
+      "planLabel": "你的「如果…就…」",
+      "obstacleLabel": "心裡會遇到的阻礙",
+      "next": "念完了",
+      "promiseTitle": "今天有做到對自己的小承諾嗎？",
+      "stepsLabel": "做到哪一個就點一下，不點也可以。",
+      "did": "做到了",
+      "didNot": "今天沒做到",
+      "noteTitle": "想寫一句話嗎？",
+      "noteLabel": "今天的一句話",
+      "noteHint": "不想寫就直接放進罐子，沒有人會看到。",
+      "notePlaceholder": "今天只寫了十分鐘，但坐下來了。",
+      "drop": "放進罐子",
+      "later": "還沒，晚點再說"
+    },
+    "seal": {
+      "title": "罐子滿了",
+      "body": "第 {jar} 罐裝滿了。給它一個名字，蓋上以後就放到罐子架上，裡面的彈珠都留著。",
+      "labelField": "給這個罐子一個名字",
+      "labelHint": "不寫也可以，架上會叫它第幾罐。",
+      "labelPlaceholder": "重新開始寫作的那三十天",
+      "confirm": "蓋上罐子，開一個新的",
+      "confirmShort": "蓋上這個罐子",
+      "later": "再看一下"
+    },
+    "backup": {
+      "title": "要不要存一份備份檔？",
+      "body": "你寫的東西只在這台裝置上。清掉瀏覽器資料，罐子就不在了。備份檔會存到你自己的電腦裡，不會傳到任何地方。",
+      "action": "存一份備份檔",
+      "dismiss": "知道了，先不用"
+    }
+  },
+  "start": {
+    "title": "寫下一個顯化",
+    "wish": "願望",
+    "wishHint": "一句話，用你自己的話說。",
+    "wishPlaceholder": "每天早上專心寫作三十分鐘",
+    "outcome": "最好的結果",
+    "outcomeHint": "實現的時候，最好的那一幕是什麼樣子？",
+    "outcomePlaceholder": "寫完的那天早上，茶還是熱的。",
+    "obstacle": "心裡會遇到的阻礙",
+    "obstacleHint": "是你心裡的那一下，不是別人的錯。",
+    "obstaclePlaceholder": "一坐下就想先看訊息。",
+    "cue": "如果…（一個時間、地點或情境）",
+    "cueHint": "越具體越好，你才認得出它。",
+    "cuePlaceholder": "早上七點坐到桌前",
+    "action": "就…（一個小行動）",
+    "actionHint": "小到今天一定做得到。",
+    "actionPlaceholder": "先寫十分鐘",
+    "save": "開一個罐子",
+    "cancel": "先不要",
+    "error": {
+      "empty": "這裡還是空的，寫一句就好",
+      "tooLong": "有點長了，留下最重要的那一句"
+    }
+  },
+  "settings": {
+    "title": "設定",
+    "lead": "聲音，還有你自己的備份檔。",
+    "loading": "正在讀設定…",
+    "sound": {
+      "title": "彈珠的聲音",
+      "body": "彈珠掉進罐子的時候，會有一聲很輕的玻璃聲。",
+      "label": "放進彈珠時發出聲音"
+    },
+    "backup": {
+      "title": "備份檔",
+      "body": "你寫的東西只在這台裝置上，不會傳到任何地方。備份檔是一個存在你自己電腦裡的檔案。",
+      "write": "存一份備份檔",
+      "restore": "從備份檔還原",
+      "never": "還沒有存過備份檔。",
+      "stale": "上一次備份是 {days} 天前了。",
+      "last": "上一次備份：{date}",
+      "restored": "還原好了，罐子都回來了。",
+      "unreadable": "這個檔案看起來不是這裡存出去的，沒有動到原本的資料。"
     }
   }
 }

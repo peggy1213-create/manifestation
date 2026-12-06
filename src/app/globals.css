@@ -29,6 +29,18 @@
      not furniture: they read on paper and have to be fainter in the dark. */
   --rule-strength: 18%;
   --grid-strength: 14%;
+  /* The marble jar. Three marbles, one glass.
+     --marble-edge never inverts: it is the ink line drawn round every marble,
+     and it is what keeps a marble — and the white dot that says it carries a
+     note — visible on honey and on pale amber, where the fill alone is far too
+     light to read. On paper it also separates the pile from the glass; on dark
+     paper the fills do that themselves. src/design/tokens.test.ts holds both
+     halves of that rule to 3:1. */
+  --jar-glass: #f7eee2;
+  --marble-edge: #2e2219;
+  --marble-promise: #d9683c;
+  --marble-practice: #f6c85f;
+  --marble-rehearsal: #ecd3a8;
   /* 'Noto Sans TC UI' is what fonts.css ships: a 67 KB subset cut to our own
      copy. Plain 'Noto Sans TC' has no @font-face, so it matches only a reader
      who already has the face installed. Inter still comes from next/font; the
@@ -61,6 +73,9 @@
     --text-on-accent: #2e2219;
     --rule-strength: 60%;
     --grid-strength: 40%;
+    --jar-glass: #241b14;
+    /* Amber has to come up out of the dark glass, so it warms rather than pales. */
+    --marble-rehearsal: #c79a63;
   }
 }
 
@@ -76,6 +91,9 @@
   --text-on-accent: #2e2219;
   --rule-strength: 60%;
   --grid-strength: 40%;
+  --jar-glass: #241b14;
+  /* Amber has to come up out of the dark glass, so it warms rather than pales. */
+  --marble-rehearsal: #c79a63;
 }
 
 @theme inline {
@@ -88,6 +106,8 @@
   --color-on-accent: var(--text-on-accent);
   --color-on-honey: var(--ink-on-honey);
   --color-kraft: var(--kraft);
+  --color-jar-glass: var(--jar-glass);
+  --color-marble-edge: var(--marble-edge);
   /* `@theme inline` bakes these into the utilities rather than emitting them
      as custom properties, so the stacks themselves live in :root above, where
      a plain rule can still read them. */
@@ -220,4 +240,41 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* A marble landing in the jar: down the neck, one bounce off the pile, settled.
+   Staggered by --marble-index so a handful drops one at a time, and held
+   `backwards` so a marble waiting its turn is not yet in the glass.
+
+   Nothing animates under prefers-reduced-motion: the rule above collapses every
+   duration, and because the last keyframe is the resting position the marble
+   simply appears where it belongs. */
+@keyframes marble-drop {
+  0% {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  58% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(-13px);
+  }
+  86% {
+    transform: translateY(0);
+  }
+  94% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.marble-drop {
+  animation: marble-drop 620ms cubic-bezier(0.3, 0.7, 0.4, 1) backwards;
+  animation-delay: calc(var(--marble-index, 0) * 150ms);
 }
