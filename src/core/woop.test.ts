@@ -87,3 +87,20 @@ describe('formatIfThen', () => {
     expect(formatIfThen(complete.plan)).toBe('如果下班回到家，就先換上跑鞋，走出門五分鐘。');
   });
 });
+
+describe('formatIfThen in English', () => {
+  it('reads as two clauses, not a translated 如果…就…', () => {
+    expect(
+      formatIfThen({ cue: 'I get home from work', action: 'I put my running shoes on' }, 'en'),
+    ).toBe('If I get home from work, then I put my running shoes on.');
+  });
+
+  it('does not end a sentence twice', () => {
+    expect(formatIfThen({ cue: '下班回到家', action: '換上跑鞋。' })).toBe(
+      '如果下班回到家，就換上跑鞋。',
+    );
+    expect(formatIfThen({ cue: 'it is seven', action: 'I write.' }, 'en-GB')).toBe(
+      'If it is seven, then I write.',
+    );
+  });
+});

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createLocalStore } from './local';
+import { createLocalStore, exportSnapshot, importSnapshot, STORAGE_KEY } from './local';
 import { createMemoryStore } from './memory';
 import type { Checkin, ClearPathStore, KeyValueStorage, Manifestation } from './types';
 
@@ -23,8 +23,13 @@ function manifestation(id: string, userId: string): Manifestation {
       obstacle: '下班太累',
       plan: { cue: '下班回到家', action: '換上跑鞋' },
     },
+    steps: [{ what: '換上跑鞋', when: '下班回到家', where: '門口' }],
+    likelihood: 7,
+    status: 'walking',
     startDate: '2026-12-01',
     createdAt: `2026-12-01T0${id.length}:00:00.000Z`,
+    updatedAt: `2026-12-01T0${id.length}:00:00.000Z`,
+    releasedAt: null,
   };
 }
 
@@ -135,5 +140,69 @@ describe('local store', () => {
     const storage = fakeStorage();
     await createLocalStore(storage).saveManifestation(manifestation('m1', 'user-a'));
     expect(await createLocalStore(storage).getManifestation('user-a', 'm1')).not.toBeNull();
+  });
+});
+
+describe('reading what an older build left behind', () => {
+  it('fills in the fields a record was written without', async () => {
+    const storage = fakeStorage();
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        manifestations: [
+          {
+            id: 'm1',
+            userId: 'user-a',
+            woop: { wish: '每週跑三次' },
+            startDate: '2026-12-01',
+            createdAt: '2026-12-01T00:00:00.000Z',
+          },
+        ],
+      }),
+    );
+
+    const record = await createLocalStore(storage).getManifestation('user-a', 'm1');
+    expect(record).toMatchObject({
+      woop: { outcome: '', obstacle: '', plan: { cue: '', action: '' } },
+      likelihood: null,
+      // The WOOP is not whole, so it is still being written.
+      status: 'draft',
+      releasedAt: null,
+      updatedAt: '2026-12-01T00:00:00.000Z',
+    });
+    expect(record?.steps).toEqual([{ what: '', when: '', where: '' }]);
+  });
+
+  it('drops an entry that is not a record at all', async () => {
+    const storage = fakeStorage();
+    storage.setItem(STORAGE_KEY, JSON.stringify({ manifestations: [null, 7, { id: 'no-user' }] }));
+    expect(await createLocalStore(storage).listManifestations('user-a')).toEqual([]);
+  });
+});
+
+describe('backup', () => {
+  it('writes out everything on the device and reads it back', async () => {
+    const from = fakeStorage();
+    const store = createLocalStore(from);
+    await store.saveManifestation(manifestation('m1', 'user-a'));
+    await store.recordCheckin(checkin('c1', 'user-a', 'm1', '2026-12-01'));
+
+    const file = exportSnapshot(from);
+    expect(JSON.parse(file)).toMatchObject({ app: 'clearpath', version: 1 });
+
+    const to = fakeStorage();
+    expect(importSnapshot(to, file)).toEqual({ manifestations: 1, checkins: 1 });
+    expect(await createLocalStore(to).getManifestation('user-a', 'm1')).toEqual(
+      manifestation('m1', 'user-a'),
+    );
+  });
+
+  it('refuses a file that is not one of ours, and changes nothing', async () => {
+    const storage = fakeStorage();
+    await createLocalStore(storage).saveManifestation(manifestation('m1', 'user-a'));
+
+    expect(importSnapshot(storage, 'not json')).toBeNull();
+    expect(importSnapshot(storage, '{"hello":"world"}')).toBeNull();
+    expect(await createLocalStore(storage).listManifestations('user-a')).toHaveLength(1);
   });
 });

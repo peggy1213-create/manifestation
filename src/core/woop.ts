@@ -72,9 +72,19 @@ export function normaliseWoop(draft: Woop): Woop {
   };
 }
 
-/** 如果<cue>，就<action>。 — the plan as one sentence, for rehearsal and the board. */
-export function formatIfThen(plan: IfThenPlan): string {
-  return `如果${plan.cue.trim()}，就${plan.action.trim()}。`;
+/** Trailing sentence punctuation, so the sentence does not end "。。". */
+const TRAILING_PUNCTUATION = /[。．.，,、;；:：!！?？\s]+$/u;
+
+/**
+ * The plan as one sentence, for the live preview in the builder, rehearsal and
+ * the board. Written out in each locale rather than translated: 如果…就… is one
+ * clause in zh-TW and "If…, then…" is two in English.
+ */
+export function formatIfThen(plan: IfThenPlan, locale: string = 'zh-TW'): string {
+  const cue = plan.cue.trim().replace(TRAILING_PUNCTUATION, '');
+  const action = plan.action.trim().replace(TRAILING_PUNCTUATION, '');
+  if (locale.startsWith('en')) return `If ${cue}, then ${action}.`;
+  return `如果${cue}，就${action}。`;
 }
 
 export const emptyWoop: Woop = {

@@ -4,6 +4,124 @@
     "description": "Write down a wish, plan for what gets in the way, and practise it a little each day.",
     "notReady": "This part isn't built yet."
   },
+  "list": {
+    "title": "My wishes",
+    "lead": "One wish is one jar. The ones you are walking are at the top; the ones you set down are below.",
+    "loading": "Opening what is on this device…",
+    "emptyTitle": "Nothing written down yet",
+    "emptyBody": "Write a wish, the best realistic outcome, the obstacle inside you, and one if-then line.",
+    "new": "Write a wish down",
+    "edit": "Change it",
+    "untitled": "No wish written yet",
+    "releasedHeading": "Set down",
+    "pickUpAgain": "Pick it up again",
+    "footprints": "{count, plural, =0 {no footprints yet} one {# footprint} other {# footprints}}",
+    "day": "Day {day} of 66",
+    "beforeStart": "Starts on {date}",
+    "stepCount": "{count, plural, one {# small step} other {# small steps}}",
+    "noSteps": "No steps written yet",
+    "jarLabel": "{count} footprints in the jar",
+    "status": {
+      "draft": "Still writing",
+      "walking": "Walking it",
+      "released": "Set down"
+    }
+  },
+  "explainer": {
+    "title": "What you write stays on this device",
+    "body": "Your wish, your obstacle and your footprints are kept in this browser and sent nowhere. Change device, or clear your browser data, and they are gone — so keep a copy of your own now and then.",
+    "backup": "How to keep a copy",
+    "ok": "Got it"
+  },
+  "backup": {
+    "title": "Backup",
+    "lead": "Nothing leaves this device, so a backup is a file you keep yourself.",
+    "exportTitle": "Save a copy",
+    "exportBody": "Downloads one JSON file holding what you have written and the footprints behind you. Put it somewhere you will find it.",
+    "exportAction": "Download the backup file",
+    "nothingYet": "There is nothing on this device to save yet.",
+    "importTitle": "Read a backup back in",
+    "importBody": "Reading one back in replaces what is on this device, so check it is the file you meant.",
+    "importAction": "Choose a backup file",
+    "imported": "Read back in: {wishes} wishes, {footprints} footprints.",
+    "badFile": "This file does not look like one saved from here, so nothing was changed.",
+    "back": "Back to my wishes"
+  },
+  "builder": {
+    "newTitle": "Write a wish down",
+    "editTitle": "Change it",
+    "stepOf": "Question {step} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Done",
+    "saved": "Saved as you go",
+    "loading": "Opening…",
+    "notFound": "This one isn't here",
+    "notFoundBody": "It may be on another device, or the browser data may have been cleared.",
+    "backToList": "Back to my wishes",
+    "wish": {
+      "question": "What do you want?",
+      "label": "Wish",
+      "hint": "One sentence, in your own words.",
+      "placeholder": "Write for thirty focused minutes each morning"
+    },
+    "outcome": {
+      "question": "If it goes well, what is the best it realistically looks like?",
+      "label": "The best outcome",
+      "hint": "A picture you could really get to — it does not have to be the wildest one.",
+      "placeholder": "The morning it is finished, the tea is still hot",
+      "prompts": "Three things to picture:",
+      "see": "What do you see?",
+      "hear": "What do you hear?",
+      "feel": "What does it feel like?"
+    },
+    "obstacle": {
+      "question": "What inside you is most likely to stop you?",
+      "label": "The obstacle inside you",
+      "hint": "The thing in you — not somebody else's fault, and not the weather.",
+      "placeholder": "The moment I sit down I want to check messages"
+    },
+    "plan": {
+      "question": "When that shows up, what will you do?",
+      "cueLabel": "If…",
+      "cueHint": "A time, a place, or a situation.",
+      "cuePlaceholder": "I sit at the desk at seven",
+      "actionLabel": "then…",
+      "actionHint": "Small enough to finish today.",
+      "actionPlaceholder": "I write for ten minutes",
+      "previewLabel": "Your sentence",
+      "previewWaiting": "Fill in both halves and your sentence appears here."
+    },
+    "steps": {
+      "question": "Which small steps can you repeat?",
+      "label": "The steps",
+      "hint": "One per line, up to {max}. Most of the board belongs to these.",
+      "placeholder": "Open yesterday's file\nWrite for ten minutes\nSave it, write down today",
+      "detailsLabel": "When and where you do them",
+      "none": "Write one line and the when and where appear below it.",
+      "when": "When",
+      "where": "Where",
+      "whenPlaceholder": "Seven in the morning",
+      "wherePlaceholder": "At my desk"
+    },
+    "likelihood": {
+      "question": "How likely does this feel to you?",
+      "label": "Likelihood 1–10",
+      "hint": "Your own sense of it. There is no right answer.",
+      "words": ["Not very likely", "Maybe", "A fair chance", "Quite likely"],
+      "smallerTitle": "Shall we make the wish smaller?",
+      "smallerBody": "A low number usually doesn't mean you can't. It means the wish is a bit bigger than the next step. A wish you could start this week tends to move.",
+      "smallerAction": "Go back and make it smaller",
+      "keep": "No, leave it"
+    }
+  },
+  "release": {
+    "open": "Set it down",
+    "title": "Set this wish down",
+    "body": "Setting it down says nothing about you. It stays on the shelf and stops asking for your attention; pick it up again whenever you like.",
+    "confirm": "Set it down",
+    "cancel": "Not now"
+  },
   "nav": {
     "label": "Main navigation",
     "today": "Today",

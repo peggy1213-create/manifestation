@@ -4,6 +4,124 @@
     "description": "用科學方法練習顯化：寫下願望、看見過程、記下今天的足跡。",
     "notReady": "Coming soon"
   },
+  "list": {
+    "title": "我的顯化",
+    "lead": "一個顯化是一個罐子。寫下來的在上面，放下的在下面。",
+    "loading": "正在打開這台裝置上的顯化…",
+    "emptyTitle": "還沒有顯化",
+    "emptyBody": "寫下一個願望、最好的結果、心裡會遇到的阻礙，和一句「如果…就…」。",
+    "new": "寫下一個顯化",
+    "edit": "改一下",
+    "untitled": "還沒寫下願望",
+    "releasedHeading": "放下的",
+    "pickUpAgain": "再拿回來",
+    "footprints": "{count} 個足跡",
+    "day": "第 {day} 天，共 66 天",
+    "beforeStart": "從 {date} 開始走",
+    "stepCount": "{count} 個小行動",
+    "noSteps": "還沒寫小行動",
+    "jarLabel": "罐子裡有 {count} 個足跡",
+    "status": {
+      "draft": "還在寫",
+      "walking": "正在走",
+      "released": "已經放下"
+    }
+  },
+  "explainer": {
+    "title": "這些字只留在這台裝置上",
+    "body": "你寫的願望、阻礙和足跡都存在這個瀏覽器裡，不會上傳到任何地方。換一台裝置，或清掉瀏覽器資料，它們就不在了——所以偶爾自己存一份。",
+    "backup": "看看怎麼存備份",
+    "ok": "知道了"
+  },
+  "backup": {
+    "title": "備份",
+    "lead": "資料只在這台裝置上，所以備份就是你自己留一份檔案。",
+    "exportTitle": "存一份下來",
+    "exportBody": "會下載一個 JSON 檔，裡面是你寫的顯化和足跡。放在你自己找得到的地方就好。",
+    "exportAction": "下載備份檔",
+    "nothingYet": "這台裝置上還沒有東西可以存。",
+    "importTitle": "從備份檔讀回來",
+    "importBody": "讀回來會蓋掉這台裝置上現在的內容，所以先確認你挑的是對的檔案。",
+    "importAction": "選一個備份檔",
+    "imported": "讀回來了：{wishes} 個顯化、{footprints} 個足跡。",
+    "badFile": "這個檔案看起來不是從這裡存出去的，所以什麼都沒有改。",
+    "back": "回到我的顯化"
+  },
+  "builder": {
+    "newTitle": "寫下一個顯化",
+    "editTitle": "改一下",
+    "stepOf": "第 {step} 步，共 {total} 步",
+    "back": "上一步",
+    "next": "下一步",
+    "finish": "完成",
+    "saved": "每一步都自己存好了",
+    "loading": "正在打開…",
+    "notFound": "找不到這個顯化",
+    "notFoundBody": "也許它在另一台裝置上，或是已經被清掉了。",
+    "backToList": "回到我的顯化",
+    "wish": {
+      "question": "你想要什麼？",
+      "label": "願望",
+      "hint": "一句話，用你自己的話說。",
+      "placeholder": "每天早上專心寫作三十分鐘"
+    },
+    "outcome": {
+      "question": "如果順利，最好的結果是什麼樣子？",
+      "label": "最好的結果",
+      "hint": "寫一個你真的可能走到的畫面，不用寫到最誇張。",
+      "placeholder": "寫完的那天早上，茶還是熱的",
+      "prompts": "想一下這三件事：",
+      "see": "看到什麼？",
+      "hear": "聽到什麼？",
+      "feel": "感覺到什麼？"
+    },
+    "obstacle": {
+      "question": "心裡最可能攔住你的是什麼？",
+      "label": "內在阻礙",
+      "hint": "是你心裡的那件事，不是別人的錯、也不是環境的錯。",
+      "placeholder": "一坐下就想先看訊息"
+    },
+    "plan": {
+      "question": "那件事一出現，你就做什麼？",
+      "cueLabel": "如果…",
+      "cueHint": "一個時間、一個地點，或一個情況。",
+      "cuePlaceholder": "早上七點坐到桌前",
+      "actionLabel": "就…",
+      "actionHint": "小到今天就做得完。",
+      "actionPlaceholder": "先寫十分鐘",
+      "previewLabel": "你的句子",
+      "previewWaiting": "兩邊都寫上，句子就會出現在這裡。"
+    },
+    "steps": {
+      "question": "可以重複做的小行動有哪些？",
+      "label": "過程步驟",
+      "hint": "一行一個，最多 {max} 個。顯化板上大部分的位置留給這些。",
+      "placeholder": "打開昨天的檔案\n寫十分鐘\n存檔，記下今天",
+      "detailsLabel": "什麼時候、在哪裡做",
+      "none": "先寫一行，下面就會出現「什麼時候」和「在哪裡」。",
+      "when": "什麼時候",
+      "where": "在哪裡",
+      "whenPlaceholder": "早上七點",
+      "wherePlaceholder": "書桌前"
+    },
+    "likelihood": {
+      "question": "你覺得這件事發生的可能性有多大？",
+      "label": "可能性 1–10",
+      "hint": "你自己的感覺就好，沒有標準答案。",
+      "words": ["不太可能", "也許吧", "還算有機會", "很有可能"],
+      "smallerTitle": "要不要把願望改小一點？",
+      "smallerBody": "分數低的時候，通常不是你不行，是這個願望比下一步大了一點。改成一個這週就能開始的願望，常常比較走得動。",
+      "smallerAction": "回去把願望改小一點",
+      "keep": "不用，就這樣"
+    }
+  },
+  "release": {
+    "open": "放下",
+    "title": "放下這個願望",
+    "body": "放下不是你哪裡不好。它會留在架上，只是不再提醒你；哪天想再走，隨時可以拿回來。",
+    "confirm": "放下它",
+    "cancel": "先不要"
+  },
   "nav": {
     "label": "主要導覽",
     "today": "今天",
