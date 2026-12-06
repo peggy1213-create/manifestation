@@ -1,6 +1,7 @@
+import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { TodayPanel } from '@/components/today-panel';
-import { Button, EmptyState } from '@/components/ui';
+import { buttonClasses, EmptyState } from '@/components/ui';
 import { defaultLocale, isLocale } from '@/i18n/routing';
 
 /** 今天 — the page someone opens most days. */
@@ -8,7 +9,7 @@ export default async function Today({ params }: { params: Promise<{ locale: stri
   const { locale } = await params;
   if (isLocale(locale)) setRequestLocale(locale);
   const t = await getTranslations('today');
-  const tApp = await getTranslations('app');
+  const here = isLocale(locale) ? locale : defaultLocale;
 
   return (
     <div className="flex flex-col gap-6">
@@ -17,16 +18,19 @@ export default async function Today({ params }: { params: Promise<{ locale: stri
         <p className="text-ink/70 mt-1">{t('lead')}</p>
       </div>
 
-      {/* There is no way to write a 顯化 down yet, so most readers see the
-          empty state. Once storage holds one, its rehearsal is here. */}
+      {/* What is on this device can only be read in the browser, so the empty
+          state is what the prerender shows and the panel takes over after. */}
       <TodayPanel
-        locale={isLocale(locale) ? locale : defaultLocale}
+        locale={here}
         empty={
           <EmptyState
             title={t('emptyTitle')}
             body={t('emptyBody')}
-            action={<Button disabled>{t('emptyAction')}</Button>}
-            note={tApp('notReady')}
+            action={
+              <Link href={`/${here}/app/new/`} className={buttonClasses()}>
+                {t('emptyAction')}
+              </Link>
+            }
           />
         }
       />

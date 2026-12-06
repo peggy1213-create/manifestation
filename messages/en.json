@@ -20,7 +20,8 @@
     "emptyTitle": "Nothing written down yet",
     "emptyBody": "Write a wish, the best realistic outcome, the obstacle inside you, and one if-then line.",
     "emptyAction": "Write your first wish",
-    "rehearse": "Start the three-minute rehearsal"
+    "rehearse": "Start the three-minute rehearsal",
+    "another": "Write another wish down"
   },
   "rehearse": {
     "title": "Three-minute rehearsal",
@@ -85,6 +86,50 @@
       "back": "Back to today"
     },
     "loading": "Opening…"
+  },
+  "write": {
+    "title": "Write a wish down",
+    "lead": "Four parts. Your own words are the right words.",
+    "wish": {
+      "label": "Wish",
+      "hint": "One sentence: what you actually want.",
+      "placeholder": "Run three times a week"
+    },
+    "outcome": {
+      "label": "The best realistic outcome",
+      "hint": "If it works out, what is the best part? Write the picture and how it feels.",
+      "placeholder": "Breathing easier, waking up with some energy"
+    },
+    "obstacle": {
+      "label": "The obstacle inside you",
+      "hint": "What stops you is usually in you, not someone else's fault.",
+      "placeholder": "Too tired after work to change out of my clothes"
+    },
+    "cue": {
+      "label": "If…",
+      "hint": "A time, a place, or a situation.",
+      "placeholder": "I get home from work"
+    },
+    "action": {
+      "label": "…then I",
+      "hint": "Something small enough that it is hard to miss.",
+      "placeholder": "put my running shoes on and walk out for five minutes"
+    },
+    "preview": "Your if-then line",
+    "blank": "…",
+    "save": "Save it and begin",
+    "saving": "Saving…",
+    "cancel": "Not now",
+    "problems": {
+      "title": "A few parts still to write",
+      "empty": "Still empty — one line is enough",
+      "tooLong": "A bit long — {max} characters or fewer"
+    },
+    "full": {
+      "title": "This device has no room left",
+      "body": "There are already {max} wishes here. Walk one of them through before starting another.",
+      "back": "Back to today"
+    }
   },
   "board": {
     "title": "Board",

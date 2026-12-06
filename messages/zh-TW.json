@@ -20,7 +20,8 @@
     "emptyTitle": "還沒有顯化",
     "emptyBody": "寫下一個願望、最好的結果、心裡會遇到的阻礙，和一句「如果…就…」。",
     "emptyAction": "寫下第一個顯化",
-    "rehearse": "開始三分鐘演練"
+    "rehearse": "開始三分鐘演練",
+    "another": "再寫一個顯化"
   },
   "rehearse": {
     "title": "三分鐘演練",
@@ -85,6 +86,50 @@
       "back": "回到今天"
     },
     "loading": "正在打開…"
+  },
+  "write": {
+    "title": "寫下一個顯化",
+    "lead": "四個部分，用你自己的話寫就好。",
+    "wish": {
+      "label": "願望",
+      "hint": "一句話，你真正想要的。",
+      "placeholder": "每週跑三次"
+    },
+    "outcome": {
+      "label": "最好的結果",
+      "hint": "如果實現了，最好的部分是什麼？寫下那個畫面和感覺。",
+      "placeholder": "呼吸變順，早上起來有精神"
+    },
+    "obstacle": {
+      "label": "心裡的阻礙",
+      "hint": "擋住你的那件事通常在自己心裡，不是別人的錯。",
+      "placeholder": "下班後覺得太累，就不想換衣服"
+    },
+    "cue": {
+      "label": "如果…",
+      "hint": "一個時間、地點或情況。",
+      "placeholder": "下班回到家"
+    },
+    "action": {
+      "label": "就…",
+      "hint": "一個小到幾乎不會漏掉的小行動。",
+      "placeholder": "先換上跑鞋，走出門五分鐘"
+    },
+    "preview": "你的「如果…就…」",
+    "blank": "⋯⋯",
+    "save": "存下來，開始演練",
+    "saving": "存檔中…",
+    "cancel": "先不要",
+    "problems": {
+      "title": "還有幾個地方要寫",
+      "empty": "這裡還是空的，寫一句就好",
+      "tooLong": "有點長了，{max} 個字以內"
+    },
+    "full": {
+      "title": "這台裝置上的位置滿了",
+      "body": "這裡已經有 {max} 個顯化。先走完其中一個，再開新的。",
+      "back": "回到今天"
+    }
   },
   "board": {
     "title": "顯化板",

@@ -40,19 +40,27 @@ export function TodayPanel({ locale, empty }: { locale: Locale; empty: ReactNode
   if (!records || records.length === 0) return <>{empty}</>;
 
   return (
-    <ul className="flex flex-col gap-4">
-      {records.map((record) => (
-        <li key={record.id}>
-          <Card title={record.woop.wish} margin>
-            <Link
-              href={`/${locale}/app/${record.id}/rehearse/`}
-              className="text-terracotta-strong inline-flex min-h-11 items-center underline"
-            >
-              {t('rehearse')}
-            </Link>
-          </Card>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-4">
+      <ul className="flex flex-col gap-4">
+        {records.map((record) => (
+          <li key={record.id}>
+            <Card title={record.woop.wish} margin>
+              <Link
+                href={`/${locale}/app/${record.id}/rehearse/`}
+                className="text-terracotta-strong inline-flex min-h-11 items-center underline"
+              >
+                {t('rehearse')}
+              </Link>
+            </Card>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href={`/${locale}/app/new/`}
+        className="text-terracotta-strong inline-flex min-h-11 items-center self-start underline"
+      >
+        {t('another')}
+      </Link>
+    </div>
   );
 }
