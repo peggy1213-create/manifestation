@@ -1,3 +1,4 @@
+import type { Board } from '@/core/board';
 import type { IsoDate } from '@/core/date';
 import type { Woop } from '@/core/woop';
 
@@ -32,6 +33,9 @@ export interface ClearPathStore {
   deleteManifestation(userId: string, id: string): Promise<void>;
   listCheckins(userId: string, manifestationId: string): Promise<Checkin[]>;
   recordCheckin(record: Checkin): Promise<void>;
+  /** The 顯化板 for one 顯化, or null before anything has been put on it. */
+  getBoard(userId: string, manifestationId: string): Promise<Board | null>;
+  saveBoard(board: Board): Promise<void>;
 }
 
 /** The slice of the Web Storage API the local store needs. */

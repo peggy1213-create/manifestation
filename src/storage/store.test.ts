@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { addTile, emptyBoard, setOutOfMyHands } from '@/core/board';
 import { createLocalStore } from './local';
 import { createMemoryStore } from './memory';
 import type { Checkin, ClearPathStore, KeyValueStorage, Manifestation } from './types';
@@ -30,6 +31,14 @@ function manifestation(id: string, userId: string): Manifestation {
 
 function checkin(id: string, userId: string, manifestationId: string, date: string): Checkin {
   return { id, userId, manifestationId, date, note: '走了十分鐘' };
+}
+
+function board(userId: string, manifestationId: string) {
+  return addTile(emptyBoard(userId, manifestationId), 'tile-1', {
+    zone: 'process',
+    text: '換上跑鞋',
+    when: '下班回到家',
+  });
 }
 
 const stores: ReadonlyArray<[string, () => ClearPathStore]> = [
@@ -82,12 +91,37 @@ describe.each(stores)('%s', (_name, create) => {
     expect(await store.listCheckins('user-a', 'm1')).toHaveLength(1);
   });
 
-  it('deletes a 顯化 with its footprints', async () => {
+  it('deletes a 顯化 with its footprints and its board', async () => {
     await store.saveManifestation(manifestation('m1', 'user-a'));
     await store.recordCheckin(checkin('c1', 'user-a', 'm1', '2026-12-01'));
+    await store.saveBoard(board('user-a', 'm1'));
     await store.deleteManifestation('user-a', 'm1');
     expect(await store.getManifestation('user-a', 'm1')).toBeNull();
     expect(await store.listCheckins('user-a', 'm1')).toEqual([]);
+    expect(await store.getBoard('user-a', 'm1')).toBeNull();
+  });
+
+  it('has no board until something is put on one', async () => {
+    expect(await store.getBoard('user-a', 'm1')).toBeNull();
+  });
+
+  it('round-trips a 顯化板', async () => {
+    const record = board('user-a', 'm1');
+    await store.saveBoard(record);
+    expect(await store.getBoard('user-a', 'm1')).toEqual(record);
+  });
+
+  it('overwrites the board of one 顯化 rather than keeping two', async () => {
+    await store.saveBoard(board('user-a', 'm1'));
+    await store.saveBoard(setOutOfMyHands(board('user-a', 'm1'), '會不會下雨'));
+    const saved = await store.getBoard('user-a', 'm1');
+    expect(saved?.outOfMyHands).toBe('會不會下雨');
+    expect(saved?.tiles).toHaveLength(1);
+  });
+
+  it('keeps the board of another 顯化 apart', async () => {
+    await store.saveBoard(board('user-a', 'm1'));
+    expect(await store.getBoard('user-a', 'm2')).toBeNull();
   });
 
   describe('user B cannot reach user A data', () => {
@@ -106,6 +140,17 @@ describe.each(stores)('%s', (_name, create) => {
 
     it('cannot list its footprints', async () => {
       expect(await store.listCheckins('user-b', 'm1')).toEqual([]);
+    });
+
+    it('cannot read its board', async () => {
+      await store.saveBoard(board('user-a', 'm1'));
+      expect(await store.getBoard('user-b', 'm1')).toBeNull();
+    });
+
+    it('cannot write over its board', async () => {
+      await store.saveBoard(board('user-a', 'm1'));
+      await store.saveBoard(setOutOfMyHands(board('user-b', 'm1'), '別人的板'));
+      expect((await store.getBoard('user-a', 'm1'))?.outOfMyHands).toBe('');
     });
 
     it('cannot delete it', async () => {
@@ -129,6 +174,7 @@ describe('local store', () => {
     const store = createLocalStore(storage);
     expect(await store.listManifestations('user-a')).toEqual([]);
     expect(await store.listCheckins('user-a', 'm1')).toEqual([]);
+    expect(await store.getBoard('user-a', 'm1')).toBeNull();
   });
 
   it('persists across store instances built on the same storage', async () => {

@@ -8,4 +8,4 @@ export { Highlight } from './highlight';
 export { Slider } from './slider';
 export { TextArea } from './text-area';
 export { TextField, type FieldShellProps } from './text-field';
-export { Tile } from './tile';
+export { Tile, tileSkins, type TileSkin } from './tile';

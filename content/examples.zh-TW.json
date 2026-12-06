@@ -1,0 +1,58 @@
+{
+  "themes": [
+    {
+      "id": "exercise",
+      "name": "運動",
+      "actions": [
+        {
+          "id": "exercise-shoes",
+          "text": "換上運動鞋，走到門口",
+          "when": "下班回到家、放下包包以後"
+        },
+        { "id": "exercise-ten", "text": "走十分鐘就好，想停就停", "when": "晚餐收完以後" },
+        { "id": "exercise-bag", "text": "把運動衣放進包包", "when": "睡前刷牙以後" },
+        { "id": "exercise-stairs", "text": "回家最後一段走樓梯", "when": "走出捷運站的時候" }
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "學習",
+      "actions": [
+        { "id": "learning-open", "text": "打開課本，讀一頁", "when": "早上第一杯水喝完以後" },
+        { "id": "learning-words", "text": "複習五個單字", "when": "通勤坐下來的時候" },
+        { "id": "learning-question", "text": "寫下今天看不懂的一個問題", "when": "關電腦以前" },
+        { "id": "learning-say", "text": "用自己的話講一遍剛學的東西", "when": "洗碗的時候" }
+      ]
+    },
+    {
+      "id": "making",
+      "name": "創作",
+      "actions": [
+        { "id": "making-open", "text": "打開昨天的檔案，讀最後一段", "when": "早上坐到桌前" },
+        { "id": "making-ten", "text": "寫十分鐘，寫得爛也算", "when": "咖啡放到桌上以後" },
+        { "id": "making-one", "text": "畫一張草圖，不擦掉", "when": "午休剩十分鐘的時候" },
+        { "id": "making-save", "text": "存檔，寫下今天", "when": "離開桌前以前" }
+      ]
+    },
+    {
+      "id": "sleep",
+      "name": "睡眠",
+      "actions": [
+        { "id": "sleep-charge", "text": "把手機放到房間外面充電", "when": "十點半的鬧鐘響的時候" },
+        { "id": "sleep-light", "text": "把大燈關掉，只留一盞", "when": "洗完澡以後" },
+        { "id": "sleep-write", "text": "寫下明天第一件要做的事", "when": "躺上床以前" },
+        { "id": "sleep-breath", "text": "慢慢呼吸十次", "when": "躺上床、關燈以後" }
+      ]
+    },
+    {
+      "id": "work-change",
+      "name": "工作轉換",
+      "actions": [
+        { "id": "work-line", "text": "把履歷改一行", "when": "午餐吃完、回座位以後" },
+        { "id": "work-ask", "text": "問一個做這行的人一個問題", "when": "週三晚上收完信以後" },
+        { "id": "work-list", "text": "寫下今天做得最順的一件事", "when": "下班關電腦以前" },
+        { "id": "work-read", "text": "看一則職缺，寫下自己缺什麼", "when": "週末早上第一杯咖啡" }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import type { Board } from '@/core/board';
 import type { Checkin, ClearPathStore, KeyValueStorage, Manifestation } from './types';
 
 const KEY = 'clearpath/v1';
@@ -5,9 +6,10 @@ const KEY = 'clearpath/v1';
 interface Snapshot {
   manifestations: Manifestation[];
   checkins: Checkin[];
+  boards: Board[];
 }
 
-const empty: Snapshot = { manifestations: [], checkins: [] };
+const empty: Snapshot = { manifestations: [], checkins: [], boards: [] };
 
 function read(storage: KeyValueStorage): Snapshot {
   const raw = storage.getItem(KEY);
@@ -15,10 +17,12 @@ function read(storage: KeyValueStorage): Snapshot {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return empty;
-    const { manifestations, checkins } = parsed as Partial<Snapshot>;
+    const { manifestations, checkins, boards } = parsed as Partial<Snapshot>;
     return {
       manifestations: Array.isArray(manifestations) ? manifestations : [],
       checkins: Array.isArray(checkins) ? checkins : [],
+      // Snapshots written before the board existed simply have no boards.
+      boards: Array.isArray(boards) ? boards : [],
     };
   } catch {
     // Corrupt or hand-edited storage must not take the app down.
@@ -62,6 +66,7 @@ export function createLocalStore(storage: KeyValueStorage): ClearPathStore {
       write(storage, {
         manifestations: snapshot.manifestations.filter((record) => record.id !== id),
         checkins: snapshot.checkins.filter((record) => record.manifestationId !== id),
+        boards: snapshot.boards.filter((record) => record.manifestationId !== id),
       });
     },
     async listCheckins(userId, manifestationId) {
@@ -75,6 +80,21 @@ export function createLocalStore(storage: KeyValueStorage): ClearPathStore {
       const snapshot = read(storage);
       const others = snapshot.checkins.filter((existing) => existing.id !== record.id);
       write(storage, { ...snapshot, checkins: [...others, record] });
+    },
+    async getBoard(userId, manifestationId) {
+      return (
+        read(storage).boards.find(
+          (record) => record.manifestationId === manifestationId && record.userId === userId,
+        ) ?? null
+      );
+    },
+    async saveBoard(board) {
+      const snapshot = read(storage);
+      const others = snapshot.boards.filter(
+        (existing) =>
+          existing.manifestationId !== board.manifestationId || existing.userId !== board.userId,
+      );
+      write(storage, { ...snapshot, boards: [...others, board] });
     },
   };
 }

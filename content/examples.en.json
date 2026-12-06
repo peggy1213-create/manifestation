@@ -1,0 +1,130 @@
+{
+  "themes": [
+    {
+      "id": "exercise",
+      "name": "Moving",
+      "actions": [
+        {
+          "id": "exercise-shoes",
+          "text": "Put your shoes on and stand at the door",
+          "when": "I get home and put my bag down"
+        },
+        {
+          "id": "exercise-ten",
+          "text": "Walk ten minutes, stop whenever you like",
+          "when": "The dinner things are away"
+        },
+        {
+          "id": "exercise-bag",
+          "text": "Put your kit in your bag",
+          "when": "I have brushed my teeth"
+        },
+        {
+          "id": "exercise-stairs",
+          "text": "Take the stairs for the last stretch home",
+          "when": "I come out of the station"
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "Learning",
+      "actions": [
+        {
+          "id": "learning-open",
+          "text": "Open the book and read one page",
+          "when": "I finish my first glass of water"
+        },
+        { "id": "learning-words", "text": "Go over five words", "when": "I sit down on the train" },
+        {
+          "id": "learning-question",
+          "text": "Write down one thing you did not follow today",
+          "when": "Before I close the laptop"
+        },
+        {
+          "id": "learning-say",
+          "text": "Say what you just learned in your own words",
+          "when": "I am doing the washing-up"
+        }
+      ]
+    },
+    {
+      "id": "making",
+      "name": "Making",
+      "actions": [
+        {
+          "id": "making-open",
+          "text": "Open yesterday's file and read the last paragraph",
+          "when": "I sit at the desk in the morning"
+        },
+        {
+          "id": "making-ten",
+          "text": "Write for ten minutes; badly written still counts",
+          "when": "The coffee is on the desk"
+        },
+        {
+          "id": "making-one",
+          "text": "Draw one rough sketch and keep it",
+          "when": "Ten minutes of the break are left"
+        },
+        {
+          "id": "making-save",
+          "text": "Save it and write down today",
+          "when": "Before I leave the desk"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep",
+      "actions": [
+        {
+          "id": "sleep-charge",
+          "text": "Charge your phone outside the bedroom",
+          "when": "The half past ten alarm goes"
+        },
+        {
+          "id": "sleep-light",
+          "text": "Turn the big light off, leave one lamp",
+          "when": "I am out of the shower"
+        },
+        {
+          "id": "sleep-write",
+          "text": "Write down the first thing for tomorrow",
+          "when": "Before I get into bed"
+        },
+        {
+          "id": "sleep-breath",
+          "text": "Take ten slow breaths",
+          "when": "I am in bed with the light off"
+        }
+      ]
+    },
+    {
+      "id": "work-change",
+      "name": "Changing work",
+      "actions": [
+        {
+          "id": "work-line",
+          "text": "Change one line of your CV",
+          "when": "I am back at my desk after lunch"
+        },
+        {
+          "id": "work-ask",
+          "text": "Ask someone who does it one question",
+          "when": "I finish my email on Wednesday evening"
+        },
+        {
+          "id": "work-list",
+          "text": "Write down the thing that went most easily today",
+          "when": "Before I shut the laptop"
+        },
+        {
+          "id": "work-read",
+          "text": "Read one job ad and write down what you are missing",
+          "when": "My first coffee at the weekend"
+        }
+      ]
+    }
+  ]
+}

@@ -24,9 +24,81 @@
   "board": {
     "title": "Board",
     "lead": "Most of the board belongs to steps you can repeat.",
-    "emptyTitle": "The board is empty",
-    "emptyBody": "Start with three steps you can repeat, then one picture of how it turns out.",
-    "emptyAction": "Start the board"
+    "open": "Open the board",
+    "loading": "Opening your board…",
+    "zones": {
+      "process": "The steps",
+      "processLead": "Steps you can repeat. <mark>Most of the board is theirs</mark>.",
+      "processEmpty": "No steps yet. Start with one you could begin in ten seconds.",
+      "why": "Why this matters",
+      "whyLead": "Up to three pictures: what you would see, hear or feel once it is real.",
+      "whyEmpty": "No pictures yet. One is plenty.",
+      "whyFull": "{max} is enough. Remove one to make room for another.",
+      "blocking": "What gets in my way",
+      "blockingLead": "The obstacle inside you, and one if-then line that answers it.",
+      "footprints": "Footprints",
+      "footprintsLead": "The marbles you have dropped in lately."
+    },
+    "tile": {
+      "addProcess": "Add a step",
+      "addWhy": "Add a picture",
+      "editTitle": "Change this tile",
+      "textLabel": "What the tile says",
+      "textHintProcess": "One step you can actually take, like “write for ten minutes”.",
+      "textHintWhy": "One thing you would notice, like “the tea is still hot”.",
+      "textPlaceholderProcess": "Write for ten minutes",
+      "textPlaceholderWhy": "The tea is still hot",
+      "whenLabel": "When and where",
+      "whenHint": "A moment that turns up on its own, like “I sit at the desk”.",
+      "whenPlaceholder": "I sit at the desk in the morning",
+      "colourLabel": "Colour",
+      "colours": {
+        "terracotta": "Terracotta",
+        "honey": "Honey",
+        "kraft": "Kraft",
+        "paper": "Paper"
+      },
+      "save": "Put it on the board",
+      "saveEdit": "Done",
+      "cancel": "Not now",
+      "edit": "Change it",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "moveUpOf": "Move “{text}” up",
+      "moveDownOf": "Move “{text}” down",
+      "remove": "Remove",
+      "removeConfirm": "Yes, remove it",
+      "keep": "Keep it",
+      "emptyError": "Still empty — one line is enough",
+      "tooLongError": "A bit long — {max} characters or fewer"
+    },
+    "suggest": {
+      "fromWoop": "Your if-then line already has these:",
+      "examples": "See how other people start",
+      "examplesTitle": "How other people start",
+      "examplesLead": "Pick one, put it up, then put it in your own words.",
+      "themeLabel": "Theme",
+      "close": "Not now"
+    },
+    "blocking": {
+      "obstacleLabel": "The obstacle inside you",
+      "obstacleHint": "Not what anyone else does — what happens at your end.",
+      "obstaclePlaceholder": "The moment I sit down I want to check messages",
+      "cueLabel": "If",
+      "cuePlaceholder": "I sit at the desk at seven",
+      "actionLabel": "then",
+      "actionPlaceholder": "I write for ten minutes",
+      "ifThen": "If {cue}, then {action}.",
+      "ifThenHint": "Write a line in each and your if-then plan appears here.",
+      "outOfMyHandsLabel": "Not in my hands",
+      "outOfMyHandsHint": "Write it down here once and you can leave it alone.",
+      "outOfMyHandsPlaceholder": "When other people reply to me"
+    },
+    "footprints": {
+      "emptyTitle": "No footprints here yet",
+      "emptyBody": "Write a line on Today and the first marble turns up here.",
+      "noNote": "A marble, with nothing written"
+    }
   },
   "jars": {
     "title": "Shelf",
