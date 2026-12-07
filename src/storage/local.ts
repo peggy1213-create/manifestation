@@ -1,13 +1,20 @@
-import type { Checkin, ClearPathStore, KeyValueStorage, Manifestation } from './types';
+import type {
+  CardDrawRecord,
+  Checkin,
+  ClearPathStore,
+  KeyValueStorage,
+  Manifestation,
+} from './types';
 
 const KEY = 'clearpath/v1';
 
 interface Snapshot {
   manifestations: Manifestation[];
   checkins: Checkin[];
+  cardDraws: CardDrawRecord[];
 }
 
-const empty: Snapshot = { manifestations: [], checkins: [] };
+const empty: Snapshot = { manifestations: [], checkins: [], cardDraws: [] };
 
 function read(storage: KeyValueStorage): Snapshot {
   const raw = storage.getItem(KEY);
@@ -15,10 +22,11 @@ function read(storage: KeyValueStorage): Snapshot {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return empty;
-    const { manifestations, checkins } = parsed as Partial<Snapshot>;
+    const { manifestations, checkins, cardDraws } = parsed as Partial<Snapshot>;
     return {
       manifestations: Array.isArray(manifestations) ? manifestations : [],
       checkins: Array.isArray(checkins) ? checkins : [],
+      cardDraws: Array.isArray(cardDraws) ? cardDraws : [],
     };
   } catch {
     // Corrupt or hand-edited storage must not take the app down.
@@ -60,6 +68,7 @@ export function createLocalStore(storage: KeyValueStorage): ClearPathStore {
       );
       if (!target) return;
       write(storage, {
+        ...snapshot,
         manifestations: snapshot.manifestations.filter((record) => record.id !== id),
         checkins: snapshot.checkins.filter((record) => record.manifestationId !== id),
       });
@@ -76,6 +85,26 @@ export function createLocalStore(storage: KeyValueStorage): ClearPathStore {
       const others = snapshot.checkins.filter((existing) => existing.id !== record.id);
       write(storage, { ...snapshot, checkins: [...others, record] });
     },
+    async getCardDraw(userId, date) {
+      return (
+        read(storage).cardDraws.find(
+          (record) => record.userId === userId && record.date === date,
+        ) ?? null
+      );
+    },
+    async listCardDraws(userId) {
+      return read(storage)
+        .cardDraws.filter((record) => record.userId === userId)
+        .sort((a, b) => a.date.localeCompare(b.date));
+    },
+    async saveCardDraw(record) {
+      const snapshot = read(storage);
+      // One row a day: the day's draw is replaced, never appended to.
+      const others = snapshot.cardDraws.filter(
+        (existing) => !(existing.userId === record.userId && existing.date === record.date),
+      );
+      write(storage, { ...snapshot, cardDraws: [...others, record] });
+    },
   };
 }
 
@@ -88,3 +117,11 @@ export function browserStorage(): KeyValueStorage | null {
     return null;
   }
 }
+
+/**
+ * The one person on this device. Nothing here leaves the browser in the MVP,
+ * so there is no account to scope by yet — but every store function still
+ * takes a userId, so the same calls work unchanged once a Worker and D1 are
+ * behind them (CLAUDE.md, "Conventions").
+ */
+export const LOCAL_USER_ID = 'local';

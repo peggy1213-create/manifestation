@@ -21,6 +21,27 @@
     "emptyBody": "寫下一個願望、最好的結果、心裡會遇到的阻礙，和一句「如果…就…」。",
     "emptyAction": "寫下第一個顯化"
   },
+  "practice": {
+    "openSheet": "今天的儀式",
+    "sheetTitle": "今天的儀式",
+    "sheetLead": "三分鐘，先看一眼過程，再抽一張卡。",
+    "drawToday": "今天抽一張",
+    "drawHint": "點一下翻開",
+    "whyLabel": "為什麼",
+    "unverified": "出處待查核",
+    "done": "我做完了",
+    "doneNote": "一顆蜂蜜彈珠掉進今天的罐子裡。",
+    "redraw": "換一張",
+    "skipNote": "今天不想抽也沒關係，這裡不會記下什麼。",
+    "loading": "正在讀今天的卡…",
+    "noCard": "這張卡找不到了，換一張看看。",
+    "noDeck": "這個語言的卡還在寫。",
+    "actionEditIfThen": "改一下「如果…就…」",
+    "actionOpenBoard": "打開顯化板",
+    "actionStartRehearsal": "開始預演",
+    "actionWriteToday": "記下今天",
+    "actionOpenJars": "看罐子架"
+  },
   "board": {
     "title": "顯化板",
     "lead": "板上大部分的位置，留給可以重複做的小行動。",

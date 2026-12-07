@@ -1,9 +1,11 @@
-import type { Checkin, ClearPathStore, Manifestation } from './types';
+import type { CardDrawRecord, Checkin, ClearPathStore, Manifestation } from './types';
 
 /** In-memory store, for tests and for rendering before storage is available. */
 export function createMemoryStore(): ClearPathStore {
   const manifestations = new Map<string, Manifestation>();
   const checkins = new Map<string, Checkin>();
+  const cardDraws = new Map<string, CardDrawRecord>();
+  const drawKey = (userId: string, date: string) => `${userId}/${date}`;
 
   return {
     async listManifestations(userId) {
@@ -33,6 +35,17 @@ export function createMemoryStore(): ClearPathStore {
     },
     async recordCheckin(record) {
       checkins.set(record.id, record);
+    },
+    async getCardDraw(userId, date) {
+      return cardDraws.get(drawKey(userId, date)) ?? null;
+    },
+    async listCardDraws(userId) {
+      return [...cardDraws.values()]
+        .filter((record) => record.userId === userId)
+        .sort((a, b) => a.date.localeCompare(b.date));
+    },
+    async saveCardDraw(record) {
+      cardDraws.set(drawKey(record.userId, record.date), record);
     },
   };
 }

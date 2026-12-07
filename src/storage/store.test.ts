@@ -1,7 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createLocalStore } from './local';
 import { createMemoryStore } from './memory';
-import type { Checkin, ClearPathStore, KeyValueStorage, Manifestation } from './types';
+import type {
+  CardDrawRecord,
+  Checkin,
+  ClearPathStore,
+  KeyValueStorage,
+  Manifestation,
+} from './types';
 
 /** A stand-in for window.localStorage, so these tests need no DOM. */
 function fakeStorage(): KeyValueStorage {
@@ -30,6 +36,15 @@ function manifestation(id: string, userId: string): Manifestation {
 
 function checkin(id: string, userId: string, manifestationId: string, date: string): Checkin {
   return { id, userId, manifestationId, date, note: '走了十分鐘' };
+}
+
+function cardDraw(
+  userId: string,
+  date: string,
+  shown: string[],
+  doneCardId: string | null = null,
+): CardDrawRecord {
+  return { userId, date, shown, doneCardId };
 }
 
 const stores: ReadonlyArray<[string, () => ClearPathStore]> = [
@@ -90,6 +105,42 @@ describe.each(stores)('%s', (_name, create) => {
     expect(await store.listCheckins('user-a', 'm1')).toEqual([]);
   });
 
+  it('round-trips the day\u2019s draw', async () => {
+    const record = cardDraw('user-a', '2026-12-02', ['if-then-one-line']);
+    await store.saveCardDraw(record);
+    expect(await store.getCardDraw('user-a', '2026-12-02')).toEqual(record);
+  });
+
+  it('has no draw for a day that was never opened', async () => {
+    expect(await store.getCardDraw('user-a', '2026-12-02')).toBeNull();
+  });
+
+  it('keeps one row a day, so a redraw replaces rather than appends', async () => {
+    await store.saveCardDraw(cardDraw('user-a', '2026-12-02', ['if-then-one-line']));
+    await store.saveCardDraw(
+      cardDraw('user-a', '2026-12-02', ['if-then-one-line', 'record-one-line']),
+    );
+    const all = await store.listCardDraws('user-a');
+    expect(all).toHaveLength(1);
+    expect(all[0]?.shown).toEqual(['if-then-one-line', 'record-one-line']);
+  });
+
+  it('lists draws oldest first', async () => {
+    await store.saveCardDraw(cardDraw('user-a', '2026-12-05', ['c']));
+    await store.saveCardDraw(cardDraw('user-a', '2026-12-01', ['a']));
+    expect((await store.listCardDraws('user-a')).map((day) => day.date)).toEqual([
+      '2026-12-01',
+      '2026-12-05',
+    ]);
+  });
+
+  it('keeps the marble on the day it was dropped', async () => {
+    await store.saveCardDraw(cardDraw('user-a', '2026-12-01', ['a'], 'a'));
+    await store.saveCardDraw(cardDraw('user-a', '2026-12-02', ['b']));
+    const all = await store.listCardDraws('user-a');
+    expect(all.map((day) => day.doneCardId)).toEqual(['a', null]);
+  });
+
   describe('user B cannot reach user A data', () => {
     beforeEach(async () => {
       await store.saveManifestation(manifestation('m1', 'user-a'));
@@ -113,6 +164,22 @@ describe.each(stores)('%s', (_name, create) => {
       expect(await store.getManifestation('user-a', 'm1')).not.toBeNull();
       expect(await store.listCheckins('user-a', 'm1')).toHaveLength(1);
     });
+
+    it('cannot read the card user A drew', async () => {
+      await store.saveCardDraw(
+        cardDraw('user-a', '2026-12-02', ['if-then-one-line'], 'if-then-one-line'),
+      );
+      expect(await store.getCardDraw('user-b', '2026-12-02')).toBeNull();
+      expect(await store.listCardDraws('user-b')).toEqual([]);
+    });
+
+    it('cannot overwrite the card user A drew', async () => {
+      await store.saveCardDraw(cardDraw('user-a', '2026-12-02', ['if-then-one-line']));
+      await store.saveCardDraw(cardDraw('user-b', '2026-12-02', ['record-one-line']));
+      expect((await store.getCardDraw('user-a', '2026-12-02'))?.shown).toEqual([
+        'if-then-one-line',
+      ]);
+    });
   });
 });
 
@@ -129,6 +196,7 @@ describe('local store', () => {
     const store = createLocalStore(storage);
     expect(await store.listManifestations('user-a')).toEqual([]);
     expect(await store.listCheckins('user-a', 'm1')).toEqual([]);
+    expect(await store.listCardDraws('user-a')).toEqual([]);
   });
 
   it('persists across store instances built on the same storage', async () => {

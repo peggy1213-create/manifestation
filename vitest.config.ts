@@ -17,6 +17,7 @@ export default defineConfig({
       'src/storage/**/*.test.ts',
       'src/i18n/**/*.test.ts',
       'src/design/**/*.test.ts',
+      'src/content/**/*.test.ts',
     ],
     environment: 'node',
   },

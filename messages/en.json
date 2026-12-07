@@ -21,6 +21,27 @@
     "emptyBody": "Write a wish, the best realistic outcome, the obstacle inside you, and one if-then line.",
     "emptyAction": "Write your first wish"
   },
+  "practice": {
+    "openSheet": "Today's three minutes",
+    "sheetTitle": "Today's three minutes",
+    "sheetLead": "Three minutes: look at the steps, then turn over one card.",
+    "drawToday": "Turn over today's card",
+    "drawHint": "Tap to turn it over",
+    "whyLabel": "Why",
+    "unverified": "Source not checked yet",
+    "done": "I did it",
+    "doneNote": "One honey marble dropped into today's jar.",
+    "redraw": "Another card",
+    "skipNote": "Not today is fine. Nothing is written down either way.",
+    "loading": "Reading today's card…",
+    "noCard": "That card has gone. Try another one.",
+    "noDeck": "The cards for this language are still being written.",
+    "actionEditIfThen": "Change your if-then line",
+    "actionOpenBoard": "Open the board",
+    "actionStartRehearsal": "Start the rehearsal",
+    "actionWriteToday": "Write down today",
+    "actionOpenJars": "Look at the shelf"
+  },
   "board": {
     "title": "Board",
     "lead": "Most of the board belongs to steps you can repeat.",

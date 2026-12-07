@@ -45,6 +45,32 @@ function covers(range: string): (codePoint: number) => boolean {
   return (codePoint) => spans.some(([start, end]) => codePoint >= start && codePoint <= end);
 }
 
+/** Every codepoint a `unicode-range` actually lists. */
+function covering(range: string): number[] {
+  return range.split(',').flatMap((part) => {
+    const [from, to] = part.trim().replace(/U\+/gi, '').split('-');
+    const start = Number.parseInt(from!, 16);
+    const end = to ? Number.parseInt(to, 16) : start;
+    return Array.from({ length: end - start + 1 }, (_, index) => start + index);
+  });
+}
+
+/** Keys in a content file that are never rendered; kept in step with
+ *  scripts/fetch-fonts.mjs, which cuts the subset from the same fields. */
+const UNRENDERED_KEYS = new Set(['note', 'link', 'id', 'locale']);
+
+function renderedText(value: unknown, key = ''): string {
+  if (UNRENDERED_KEYS.has(key)) return '';
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map((item) => renderedText(item, key)).join(' ');
+  if (value && typeof value === 'object') {
+    return Object.entries(value)
+      .map(([childKey, child]) => renderedText(child, childKey))
+      .join(' ');
+  }
+  return '';
+}
+
 describe('the generated @font-face rules', () => {
   it('declare both of the design weights from one variable file', () => {
     for (const face of faces) expect(face.weight).toBe('400 700');
@@ -88,22 +114,39 @@ describe('the UI subset', () => {
 
   it('exists, and stays small enough to send on every page', () => {
     expect(ui).toBeDefined();
-    // Our copy is 250-odd characters. A jump towards the 4 MB whole face means
-    // something is sweeping in text that is not copy.
-    expect(statSync(join(root, 'public', ui!.file)).size).toBeLessThan(150_000);
+
+    // The real signal that something is sweeping in text which is not copy is
+    // the character count, not the bytes: a CJK glyph costs roughly 280 bytes
+    // whoever wrote it, so a comment or a reader's own writing getting in
+    // shows up here first. Our copy — the app's labels plus the practice deck
+    // and the 小行動 examples — is 500-odd characters, against the 20,000-odd
+    // in the whole face.
+    const characters = [...covering(ui!.range)].length;
+    expect(characters).toBeLessThan(1_200);
+    expect(statSync(join(root, 'public', ui!.file)).size).toBeLessThan(220_000);
   });
 
   it('covers every character our own copy uses', () => {
     const inSubset = covers(ui!.range);
     const missing = new Set<string>();
 
-    for (const name of readdirSync(join(root, 'messages'))) {
-      const text = readFileSync(join(root, 'messages', name), 'utf8');
+    const check = (text: string) => {
       for (const character of text) {
         const codePoint = character.codePointAt(0)!;
         // Below U+0100 is Inter's; above it belongs to this font.
         if (codePoint > 0x00ff && !inSubset(codePoint)) missing.add(character);
       }
+    };
+
+    for (const name of readdirSync(join(root, 'messages'))) {
+      check(readFileSync(join(root, 'messages', name), 'utf8'));
+    }
+
+    // content/ is copy as much as messages/ is: a card nobody can read in the
+    // shipped font is a card that falls back to whatever the device has.
+    for (const name of readdirSync(join(root, 'content'))) {
+      if (!name.endsWith('.json')) continue;
+      check(renderedText(JSON.parse(readFileSync(join(root, 'content', name), 'utf8'))));
     }
 
     expect(

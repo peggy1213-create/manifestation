@@ -1,0 +1,212 @@
+{
+  "locale": "zh-TW",
+  "note": "每一張卡的 source 都還沒查核，verified 一律是 false。查過之後再改成 true。action 是這張卡該帶人去的地方；還沒做好的地方不會出現按鈕。",
+  "groups": [
+    { "id": "if-then", "title": "如果…就…" },
+    { "id": "contrast", "title": "看清阻礙" },
+    { "id": "rehearsal", "title": "預演過程" },
+    { "id": "small-step", "title": "把第一步縮小" },
+    { "id": "record", "title": "記下今天" },
+    { "id": "kind", "title": "善待自己" }
+  ],
+  "cards": [
+    {
+      "id": "if-then-one-line",
+      "group": "if-then",
+      "title": "寫下一句「如果…就…」",
+      "do": "想一個今天一定會出現的時機，寫成「如果（時機），就（小行動）」。寫完念兩次，兩分鐘就夠。",
+      "why": "Gollwitzer 與 Sheeran 回顧 94 個研究，發現先把時機和行動綁在一起寫下來的人，比只有願望的人更常真的做。",
+      "source": "Gollwitzer, P. M., & Sheeran, P. (2006). Implementation Intentions and Goal Achievement: A Meta-Analysis of Effects and Processes. Advances in Experimental Social Psychology, 38, 69–119.",
+      "link": "https://doi.org/10.1016/S0065-2601(06)38002-1",
+      "verified": false,
+      "action": "edit-if-then"
+    },
+    {
+      "id": "if-then-when-where",
+      "group": "if-then",
+      "title": "把「如果」寫成一個看得見的時刻",
+      "do": "讀一次你的「如果」。如果它是「有空的時候」，改成一個看得見的時刻：幾點、在哪裡、剛做完什麼。一分鐘。",
+      "why": "Gollwitzer 與 Brandstätter 發現，把時機寫得具體的人完成了將近三分之二的難事，沒寫具體的大約四分之一。",
+      "source": "Gollwitzer, P. M., & Brandstätter, V. (1997). Implementation intentions and effective goal pursuit. Journal of Personality and Social Psychology, 73(1), 186–199.",
+      "link": "https://doi.org/10.1037/0022-3514.73.1.186",
+      "verified": false,
+      "action": "edit-if-then"
+    },
+    {
+      "id": "if-then-replace",
+      "group": "if-then",
+      "title": "把「不要」換成「就做這個」",
+      "do": "找出你句子裡的「不要…」，改寫成要做的那件事。例如「不要先看手機」改成「就先打開昨天的檔案」。兩分鐘。",
+      "why": "Adriaanse 等人比較兩種寫法，發現寫「就做某件事」的人比寫「不要做某件事」的人更少回到舊習慣。",
+      "source": "Adriaanse, M. A., van Oosten, J. M. F., de Ridder, D. T. D., de Wit, J. B. F., & Evers, C. (2011). Planning what not to eat: Ironic effects of implementation intentions negating unhealthy habits. Personality and Social Psychology Bulletin, 37(1), 69–81.",
+      "link": "https://doi.org/10.1177/0146167210390523",
+      "verified": false,
+      "action": "edit-if-then"
+    },
+    {
+      "id": "contrast-woop-two-minutes",
+      "group": "contrast",
+      "title": "兩分鐘走完一次 WOOP",
+      "do": "依序想四件事，每件三十秒：願望、最好的結果、心裡的阻礙、一句「如果…就…」。合起來兩分鐘，不用寫下來也可以。",
+      "why": "Oettingen 的心理對比研究發現，先想最好的結果、接著想心裡的阻礙，比只想好結果更常帶出行動。",
+      "source": "Oettingen, G. (2012). Future thought and behaviour change. European Review of Social Psychology, 23(1), 1–63.",
+      "link": "https://doi.org/10.1080/10463283.2011.643698",
+      "verified": false,
+      "action": "edit-if-then"
+    },
+    {
+      "id": "contrast-inner-obstacle",
+      "group": "contrast",
+      "title": "找出那個「裡面」的阻礙",
+      "do": "問自己：真正擋住我的，是我心裡的什麼？寫一句，用「我會…」開頭，不要寫別人或天氣。兩分鐘。",
+      "why": "Oettingen 的做法把阻礙限定在自己心裡，因為那是你今天就能寫出對策的那一半。",
+      "source": "Oettingen, G., & Gollwitzer, P. M. (2010). Strategies of setting and implementing goals: Mental contrasting and implementation intentions. In Social Psychological Foundations of Clinical Psychology (pp. 114–135). Guilford Press.",
+      "link": "https://psycnet.apa.org/record/2010-11491-007",
+      "verified": false,
+      "action": "edit-if-then"
+    },
+    {
+      "id": "contrast-mcii-pair",
+      "group": "contrast",
+      "title": "讓阻礙和對策配成一對",
+      "do": "把你的阻礙念一次，接著念你的「如果…就…」。問一句：這個對策，真的回答了那個阻礙嗎？不對就改一邊。兩分鐘。",
+      "why": "Stadler 等人讓一群女性練習心理對比加上「如果…就…」，之後幾個月她們的運動量比對照組高出不少。",
+      "source": "Stadler, G., Oettingen, G., & Gollwitzer, P. M. (2009). Physical activity in women: Effects of a self-regulation intervention. American Journal of Preventive Medicine, 36(1), 29–34.",
+      "link": "https://doi.org/10.1016/j.amepre.2008.09.021",
+      "verified": false,
+      "action": "edit-if-then"
+    },
+    {
+      "id": "rehearsal-process-run",
+      "group": "rehearsal",
+      "title": "預演過程，不是結果",
+      "do": "閉上眼睛，從「你走到那個地點」開始，一步一步演到「你開始做第一個動作」。不要演做完的樣子。三分鐘。",
+      "why": "Pham 與 Taylor 發現，預演過程的學生比預演好成績的學生讀得更久，考得也比較好。",
+      "source": "Pham, L. B., & Taylor, S. E. (1999). From thought to action: Effects of process- versus outcome-based mental simulations on performance. Personality and Social Psychology Bulletin, 25(2), 250–260.",
+      "link": "https://doi.org/10.1177/0146167299025002010",
+      "verified": false,
+      "action": "start-rehearsal"
+    },
+    {
+      "id": "rehearsal-first-ten-seconds",
+      "group": "rehearsal",
+      "title": "只演最前面的十秒",
+      "do": "挑你的小行動最前面的十秒：手放在哪裡、第一個動作是什麼。在心裡演三次。一分鐘。",
+      "why": "執行意圖的研究認為，做不做的分岔點通常在開始的那一刻，所以預演也放在那裡。",
+      "source": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503.",
+      "link": "https://doi.org/10.1037/0003-066X.54.7.493",
+      "verified": false,
+      "action": "start-rehearsal"
+    },
+    {
+      "id": "rehearsal-obstacle-run",
+      "group": "rehearsal",
+      "title": "預演阻礙出現的那一刻",
+      "do": "想像阻礙真的來了，然後在心裡演一次你的「就…」。讓那一刻和你的對策在腦海裡碰一次面。兩分鐘。",
+      "why": "Sheeran 與 Orbell 的研究發現，先在心裡把情境和對策連起來，遇到的時候比較不用重新想一遍。",
+      "source": "Sheeran, P., & Orbell, S. (2000). Using implementation intentions to increase attendance for cervical cancer screening. Health Psychology, 19(3), 283–289.",
+      "link": "https://doi.org/10.1037/0278-6133.19.3.283",
+      "verified": false,
+      "action": "start-rehearsal"
+    },
+    {
+      "id": "small-step-two-minutes",
+      "group": "small-step",
+      "title": "把今天的小行動縮到兩分鐘",
+      "do": "看一眼今天的小行動，再問：兩分鐘版本長什麼樣子？把那個版本寫到顯化板上。兩分鐘。",
+      "why": "Lally 等人追蹤 96 個人養成新習慣，比較簡單的行為變自動的速度明顯比複雜的快。",
+      "source": "Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40(6), 998–1009.",
+      "link": "https://doi.org/10.1002/ejsp.674",
+      "verified": false,
+      "action": "open-board"
+    },
+    {
+      "id": "small-step-move-one-thing",
+      "group": "small-step",
+      "title": "先動手改一件東西的位置",
+      "do": "挑一個東西，讓第一步變近一點：鞋子放門口、書放枕頭邊、手機放另一個房間。現在就去動。一分鐘。",
+      "why": "Wood 與 Neal 的研究指出，習慣多半由環境裡的線索帶動，所以改環境常比靠意志力省力。",
+      "source": "Wood, W., & Neal, D. T. (2007). A new look at habits and the habit–goal interface. Psychological Review, 114(4), 843–863.",
+      "link": "https://doi.org/10.1037/0033-295X.114.4.843",
+      "verified": false,
+      "action": "open-board"
+    },
+    {
+      "id": "small-step-bundle",
+      "group": "small-step",
+      "title": "和你本來就喜歡的事綁在一起",
+      "do": "挑一件你本來就會做、也喜歡做的事，把小行動接在它後面或同時做。寫成一句放上顯化板。兩分鐘。",
+      "why": "Milkman 等人讓參與者只在運動時聽喜歡的小說，他們進健身房的次數比對照組多。",
+      "source": "Milkman, K. L., Minson, J. A., & Volpp, K. G. M. (2014). Holding the Hunger Games hostage at the gym: An evaluation of temptation bundling. Management Science, 60(2), 283–299.",
+      "link": "https://doi.org/10.1287/mnsc.2013.1784",
+      "verified": false,
+      "action": "open-board"
+    },
+    {
+      "id": "record-one-line",
+      "group": "record",
+      "title": "寫一行就好",
+      "do": "寫下今天做了什麼，一行、幾個字都算。寫完就關起來。一分鐘。",
+      "why": "Harkin 等人回顧 138 個研究，發現會留下記錄的人，後來的進展比沒有記錄的人明顯一些。",
+      "source": "Harkin, B., Webb, T. L., Chang, B. P. I., Prestwich, A., Conner, M., Kellar, I., Benn, Y., & Sheeran, P. (2016). Does monitoring progress promote goal attainment? A meta-analysis of the experimental evidence. Psychological Bulletin, 142(2), 198–229.",
+      "link": "https://doi.org/10.1037/bul0000025",
+      "verified": false,
+      "action": "write-today"
+    },
+    {
+      "id": "record-look-back",
+      "group": "record",
+      "title": "回頭看一眼足跡",
+      "do": "打開罐子架，看一眼走過的日子。不要數還差幾天，只看已經在裡面的。一分鐘。",
+      "why": "自我監測的研究發現，看見已經累積的部分比盯著還差多少更能支持後面的行動。",
+      "source": "Harkin, B., et al. (2016). Does monitoring progress promote goal attainment? Psychological Bulletin, 142(2), 198–229.",
+      "link": "https://doi.org/10.1037/bul0000025",
+      "verified": false,
+      "action": "open-jars"
+    },
+    {
+      "id": "record-smallest-version",
+      "group": "record",
+      "title": "今天沒做到，也寫下來",
+      "do": "如果今天沒做到，寫一句發生了什麼，再寫一句下次的時機。這一天一樣有記錄。兩分鐘。",
+      "why": "Lally 等人發現漏掉一天並沒有讓習慣的養成停下來，真正有影響的是後面有沒有接回去。",
+      "source": "Lally, P., et al. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40(6), 998–1009.",
+      "link": "https://doi.org/10.1002/ejsp.674",
+      "verified": false,
+      "action": "write-today"
+    },
+    {
+      "id": "kind-self-compassion",
+      "group": "kind",
+      "title": "用對朋友說話的方式說一次",
+      "do": "想一件這幾天沒做到的事，然後用你會對好朋友說的話，在心裡說一次給自己聽。兩分鐘。",
+      "why": "Breines 與 Chen 的實驗發現，在失誤之後對自己寬容的人，後來更願意再試一次，而不是更放任。",
+      "source": "Breines, J. G., & Chen, S. (2012). Self-compassion increases self-improvement motivation. Personality and Social Psychology Bulletin, 38(9), 1133–1143.",
+      "link": "https://doi.org/10.1177/0146167212445599",
+      "verified": false,
+      "action": null
+    },
+    {
+      "id": "kind-forgive-the-gap",
+      "group": "kind",
+      "title": "把中間空掉的幾天放下",
+      "do": "對自己說一次：空掉的那幾天已經過去了，我從今天接回來。接著只想今天那一小步。一分鐘。",
+      "why": "Wohl 等人的研究發現，原諒自己上一次拖延的學生，下一次反而拖得比較少。",
+      "source": "Wohl, M. J. A., Pychyl, T. A., & Bennett, S. H. (2010). I forgive myself, now I can study: How self-forgiveness for procrastinating can reduce future procrastination. Personality and Individual Differences, 48(7), 803–808.",
+      "link": "https://doi.org/10.1016/j.paid.2010.01.029",
+      "verified": false,
+      "action": null
+    },
+    {
+      "id": "kind-fresh-start",
+      "group": "kind",
+      "title": "把今天當成重新開始的那一天",
+      "do": "在心裡把今天標成一個起點：新的一週、新的一個月，或只是新的一天。然後做最小的那一步。一分鐘。",
+      "why": "Dai 等人發現人們在一週、一個月的開始這類時間點上，比較願意重新開始一件事。",
+      "source": "Dai, H., Milkman, K. L., & Riis, J. (2014). The fresh start effect: Temporal landmarks motivate aspirational behavior. Management Science, 60(10), 2563–2582.",
+      "link": "https://doi.org/10.1287/mnsc.2014.1901",
+      "verified": false,
+      "action": "write-today"
+    }
+  ]
+}

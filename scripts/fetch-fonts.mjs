@@ -59,6 +59,18 @@ function copyCharacters() {
     collect(readFileSync(join('messages', name), 'utf8'));
   }
 
+  // content/ is copy too: the practice cards and the 小行動 examples are
+  // written by us and read by everyone, so their characters have to ship. They
+  // are the one part of our copy that is edited without touching code, which
+  // is exactly why the subset has to be refreshed when they change — the test
+  // in src/design/fonts.test.ts says so when it is forgotten.
+  //
+  // Only the fields a reader sees. `note` is an editorial aside to whoever
+  // edits the file and `link` is a URL, so neither buys a glyph.
+  for (const path of contentFiles('content')) {
+    collect(renderedText(JSON.parse(readFileSync(path, 'utf8'))));
+  }
+
   // Source files are read with their comments stripped: this repo explains
   // itself in Chinese in places, and a character that only ever appears in a
   // comment is weight nobody downloads a glyph for. What is left catches the
@@ -69,6 +81,30 @@ function copyCharacters() {
   }
 
   return [...characters].sort();
+}
+
+/** Keys in a content file that are never rendered to a reader. */
+const UNRENDERED_KEYS = new Set(['note', 'link', 'id', 'locale']);
+
+/** Every string a content file actually puts on screen, joined. */
+function renderedText(value, key = '') {
+  if (UNRENDERED_KEYS.has(key)) return '';
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map((item) => renderedText(item, key)).join(' ');
+  if (value && typeof value === 'object') {
+    return Object.entries(value)
+      .map(([childKey, child]) => renderedText(child, childKey))
+      .join(' ');
+  }
+  return '';
+}
+
+function contentFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return contentFiles(path);
+    return entry.name.endsWith('.json') ? [path] : [];
+  });
 }
 
 function sourceFiles(dir) {

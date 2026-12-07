@@ -1,4 +1,5 @@
 import type { IsoDate } from '@/core/date';
+import type { DayDraw } from '@/core/draw';
 import type { Woop } from '@/core/woop';
 
 export interface Manifestation {
@@ -22,6 +23,15 @@ export interface Checkin {
 }
 
 /**
+ * 今天抽一張 — one day's draw, stored so reopening the sheet shows the same
+ * card. A day with no `doneCardId` is a day that was skipped, which records
+ * nothing beyond the card it showed.
+ */
+export interface CardDrawRecord extends DayDraw {
+  userId: string;
+}
+
+/**
  * Every function takes a userId and scopes by it, so the same contract holds
  * when this moves behind a Worker and D1 (CLAUDE.md, "Conventions").
  */
@@ -32,6 +42,10 @@ export interface ClearPathStore {
   deleteManifestation(userId: string, id: string): Promise<void>;
   listCheckins(userId: string, manifestationId: string): Promise<Checkin[]>;
   recordCheckin(record: Checkin): Promise<void>;
+  getCardDraw(userId: string, date: IsoDate): Promise<CardDrawRecord | null>;
+  /** Every day this person has drawn, oldest first. */
+  listCardDraws(userId: string): Promise<CardDrawRecord[]>;
+  saveCardDraw(record: CardDrawRecord): Promise<void>;
 }
 
 /** The slice of the Web Storage API the local store needs. */
