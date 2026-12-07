@@ -2,7 +2,8 @@
   "app": {
     "name": "Clear Path",
     "description": "Write down a wish, plan for what gets in the way, and practise it a little each day.",
-    "notReady": "This part isn't built yet."
+    "notReady": "This part isn't built yet.",
+    "tagline": "A practice, not a wish you send out"
   },
   "nav": {
     "label": "Main navigation",
@@ -12,28 +13,69 @@
   },
   "footer": {
     "practice": "A self-practice tool, not therapy",
-    "privacy": "Your writing stays on this device"
+    "privacy": "Your writing stays on this device",
+    "privacyLink": "Privacy",
+    "settingsLink": "Settings"
   },
   "today": {
     "title": "Today",
-    "lead": "Look at the steps first, then write down the one you took today.",
+    "lead": "Read your if-then line, then write down the step you took today.",
+    "loading": "Opening your jar...",
     "emptyTitle": "Nothing written down yet",
     "emptyBody": "Write a wish, the best realistic outcome, the obstacle inside you, and one if-then line.",
-    "emptyAction": "Write your first wish"
+    "emptyAction": "Write your first wish",
+    "planLabel": "Your if-then line",
+    "obstacleLabel": "What stops me:",
+    "record": "Write down today",
+    "recordAgain": "Change today",
+    "recordHint": "Write down whatever you did. A day you did not manage is fine — the jar does not tip over.",
+    "recordedToday": "Written down today: {kinds}",
+    "rehearse": "Start the three-minute rehearsal",
+    "pathTitle": "The days behind you",
+    "pathDay": "Day {day} of {total}",
+    "pathPast": "All {total} days walked",
+    "pathLabel": "A path of {total} days with {footprints} footprints on it",
+    "pathNote": "{footprints} footprints behind you. An empty day is just empty; it does not mean anything else.",
+    "jarLabel": "Your jar, holding {marbles} of {capacity} marbles",
+    "jarCount": "{marbles} of {capacity} marbles",
+    "toShelf": "Go and look at the shelf"
   },
   "board": {
     "title": "Board",
     "lead": "Most of the board belongs to steps you can repeat.",
+    "loading": "Opening the board...",
     "emptyTitle": "The board is empty",
-    "emptyBody": "Start with three steps you can repeat, then one picture of how it turns out.",
-    "emptyAction": "Start the board"
+    "emptyBody": "Write something down first and your steps and outcome will appear here.",
+    "emptyAction": "Write your first wish",
+    "wishLabel": "Wish",
+    "processNote": "Most of the board belongs to <mark>steps you can repeat</mark>.",
+    "cueCaption": "If — this moment arrives",
+    "actionCaption": "then — do this small step",
+    "footprintTile": "Write down today, drop a marble in",
+    "footprintCaption": "Leave a footprint",
+    "obstacleLabel": "What stops me",
+    "outcomeCaption": "One picture of how it turns out, no more.",
+    "toToday": "Back to today"
   },
   "jars": {
     "title": "Shelf",
-    "lead": "One wish is one jar, and the days behind you are the footprints in it.",
+    "lead": "Did a little? Drop a marble in. {capacity} marbles fill a jar, and a full jar goes on the shelf.",
+    "loading": "Opening the shelf...",
     "emptyTitle": "No jars on the shelf yet",
-    "emptyBody": "Start a wish and the first jar appears here.",
-    "emptyAction": "Open a new jar"
+    "emptyBody": "Write something down and the first jar appears here.",
+    "emptyAction": "Open a new jar",
+    "jarLabel": "The jar you are filling, holding {marbles} of {capacity} marbles",
+    "jarCount": "{marbles} of {capacity} marbles",
+    "weekLine": "Week {weeks}",
+    "filledTitle": "Jars you have filled ({filled})",
+    "filledJarLabel": "Filled jar number {index}, {capacity} marbles",
+    "filledNote": "A full jar stays here. Nothing moves it again.",
+    "firstJarNote": "The first jar is still filling. {capacity} marbles fills it.",
+    "shareJarTitle": "Share my jar",
+    "shareProgressTitle": "Share how it is going",
+    "earlierTitle": "Earlier wishes",
+    "earlierJarLabel": "A jar from an earlier wish",
+    "earlierCount": "{marbles} marbles, {filled} jars filled"
   },
   "language": {
     "label": "Language",
@@ -118,5 +160,269 @@
       "buttonGhost": "Change it",
       "buttonDisabled": "Not ready to save"
     }
+  },
+  "home": {
+    "title": "A practice, not a wish you send out",
+    "lead": "Write down what you want. Look at how it would turn out, name the thing inside you that gets in the way, and give yourself one if-then line. Then do a little each day and drop a marble in the jar.",
+    "cta": "Start my practice",
+    "ctaNote": "No sign-up, no email. What you write stays on this device.",
+    "stepsTitle": "Four steps",
+    "stepsLead": "All four in one sitting. The order is the method.",
+    "steps": {
+      "wish": {
+        "label": "Wish",
+        "body": "The thing you actually want, in one sentence."
+      },
+      "outcome": {
+        "label": "Outcome",
+        "body": "If it really happened, what would the best moment look like? Let yourself see it."
+      },
+      "obstacle": {
+        "label": "Obstacle",
+        "body": "The thing inside you that gets in the way. Not the world, not the weather — your part."
+      },
+      "plan": {
+        "label": "Plan",
+        "body": "One line: if the obstacle shows up, I will do this small thing."
+      }
+    },
+    "whyTitle": "Why this is not magic",
+    "whyLead": "The method comes out of psychology research. Three studies, three findings, and you can go and read them.",
+    "research": {
+      "fantasy": {
+        "title": "Picturing only the happy ending leaves you with less energy",
+        "body": "Across several studies, the people whose pictures of the future were the most glowing went on to put in less effort and did worse. The picture itself hands you some of the feeling of having arrived, and spends the energy you needed. So this app never leaves you with only the happy ending.",
+        "cite": "Oettingen & Mayer (2002), Journal of Personality and Social Psychology 83(5), 1198-1212",
+        "href": "https://doi.org/10.1037/0022-3514.83.5.1198"
+      },
+      "ifThen": {
+        "title": "If-then lines really do change what people do",
+        "body": "A meta-analysis pooling 94 independent tests found that people who wrote their plan as \"if X happens, I will do Y\" followed through markedly more often than people who only intended to. The effect was medium-to-large (d = .65). That is why every picture of an outcome here is followed by an if-then line.",
+        "cite": "Gollwitzer & Sheeran (2006), Advances in Experimental Social Psychology 38, 69-119",
+        "href": "https://doi.org/10.1016/S0065-2601(06)38002-1"
+      },
+      "process": {
+        "title": "Rehearsing the steps beats rehearsing the finish",
+        "body": "One group of students rehearsed how they would sit down and study. Another rehearsed the moment they got a good grade. The group that rehearsed the steps studied more and scored higher. That is why the process takes up most of the three-minute rehearsal.",
+        "cite": "Pham & Taylor (1999), Personality and Social Psychology Bulletin 25(2), 250-260",
+        "href": "https://doi.org/10.1177/0146167299025002010"
+      }
+    },
+    "citeLink": "Read the study",
+    "previewTitle": "The jar and the practice card",
+    "previewLead": "Did a little today? Drop a marble in. {capacity} marbles fill a jar, and three jars is {days} days.",
+    "previewJarLabel": "An example jar holding {marbles} marbles",
+    "previewCardTitle": "A practice card looks like this",
+    "sample": {
+      "wish": "Write for thirty focused minutes each morning",
+      "outcome": "The morning it is finished, the tea is still hot",
+      "obstacle": "The moment I sit down I want to check messages",
+      "cue": "I sit at the desk at seven",
+      "action": "leave my phone in the other room and write for ten minutes"
+    },
+    "privacyTitle": "Your writing stays with you",
+    "privacyBody": "Your wish, your footprints and your notes live in this browser on this device. No account, no third-party tracking, and <mark>not one word sent anywhere else</mark>.",
+    "privacyLink": "Read the privacy page",
+    "resumeTitle": "You are already on the path",
+    "resumeBody": "Day {day}, with {marbles} marbles in the jar.",
+    "resumeAction": "Back to today"
+  },
+  "woop": {
+    "title": "Write it down",
+    "lead": "Four steps in one sitting. The order is the method: see how it turns out, then see what gets in the way, then give yourself one if-then line.",
+    "ifThen": "If {cue}, I will {action}.",
+    "wish": {
+      "title": "Wish",
+      "lead": "Something you genuinely want and could actually do.",
+      "label": "Your wish",
+      "hint": "One sentence, in your own words.",
+      "placeholder": "Write for thirty focused minutes each morning"
+    },
+    "outcome": {
+      "title": "The best outcome",
+      "lead": "If it really happened, what would the best moment look like?",
+      "label": "The best outcome",
+      "hint": "Write what you would see and touch, not how you would feel about it.",
+      "placeholder": "The morning it is finished, the tea is still hot and I send the draft"
+    },
+    "obstacle": {
+      "title": "What gets in the way",
+      "lead": "Now name the thing that stops you. This step is not optional: it is what turns the picture above into something you do.",
+      "label": "What stops me is",
+      "hint": "Your own part in it, not other people and not the weather.",
+      "placeholder": "The moment I sit down I check messages, and half an hour is gone"
+    },
+    "plan": {
+      "title": "If-then",
+      "lead": "Tie the moment the obstacle shows up to the small thing you will do.",
+      "cueLabel": "If (when, or where)",
+      "cueHint": "A moment you would notice: a time, a place, or something you just finished.",
+      "cuePlaceholder": "I sit at the desk at seven",
+      "actionLabel": "then I will (this small step)",
+      "actionHint": "Small enough to do on a tired day.",
+      "actionPlaceholder": "leave my phone in the other room and write for ten minutes"
+    },
+    "save": "Save it and start",
+    "saving": "Saving...",
+    "privateNote": "These five lines stay on this device.",
+    "error": {
+      "wish": "Write down what you want first",
+      "outcome": "Say what the best outcome would look like",
+      "obstacle": "Name the thing that gets in your way",
+      "cue": "Add the moment",
+      "action": "Add the small step",
+      "tooLong": "A bit long — try shortening it",
+      "summary": "A few boxes above are still empty. Fill them in and you can save."
+    }
+  },
+  "record": {
+    "title": "Write down today",
+    "kindsLabel": "What did you do today?",
+    "kindsHint": "One marble is one thing you did. Tick more than one, or none at all.",
+    "kind": {
+      "step": {
+        "label": "I did the small step",
+        "hint": "The if-then line fired, however small the step was."
+      },
+      "rehearsal": {
+        "label": "I rehearsed the process",
+        "hint": "Three minutes walking through it in your head."
+      },
+      "adjust": {
+        "label": "The obstacle showed up and I adjusted",
+        "hint": "The thing that stops you arrived, and you changed the moment or the step."
+      }
+    },
+    "noteLabel": "Want to write a line?",
+    "noteHint": "Optional. It stays on this device, and nobody else can see it.",
+    "notePlaceholder": "Only ten minutes today, but I sat down.",
+    "save": "Save it",
+    "saving": "Saving...",
+    "cancel": "Not now"
+  },
+  "rehearsal": {
+    "title": "Three-minute rehearsal",
+    "progress": "Rehearsal progress",
+    "stepOf": "Part {step} of {total}",
+    "start": "Start",
+    "pause": "Pause",
+    "next": "Next part",
+    "finish": "Finish",
+    "again": "Rehearse it again",
+    "doneTitle": "Rehearsal done",
+    "doneBody": "Three minutes, walked through. A rehearsal marble went into today.",
+    "doneRecorded": "Today already has its rehearsal marble.",
+    "wish": {
+      "title": "Wish",
+      "prompt": "Read your wish once, slowly."
+    },
+    "outcome": {
+      "title": "The best outcome",
+      "prompt": "Forty-five seconds to see it: where you are, what you can see, what your hands are doing. This is the only part about the outcome."
+    },
+    "obstacle": {
+      "title": "What gets in the way",
+      "prompt": "Now look straight at the thing that stops you. What does it usually look like? When does it turn up?"
+    },
+    "plan": {
+      "title": "If-then",
+      "prompt": "One minute, walking it through: the moment it turns up, what do your hands do first? And then what? This part matters most of all."
+    },
+    "step": {
+      "title": "The moment today",
+      "prompt": "Last twenty seconds: when will that moment come today? Picture yourself standing in it."
+    }
+  },
+  "safety": {
+    "title": "If this is a hard moment",
+    "body": "This is a self-practice tool, not therapy, and nobody is reading what you write. If you would like to talk to someone, these people answer.",
+    "roundTheClock": "24 hours",
+    "dismiss": "Put this away"
+  },
+  "shareJar": {
+    "brand": "Clear Path",
+    "headline": "My jar",
+    "why": "Sharing what you did helps more than announcing what you are about to do. Telling people the plan hands you some of the feeling of having already done it. So this picture only shows the marbles that are already in the jar.",
+    "countLine": "{marbles} of {capacity} marbles",
+    "cardFooter": "A practice, not magic",
+    "previewAlt": "The picture to be shared: a jar of marbles and how many there are",
+    "includeWish": "Put my wish in the picture too",
+    "includeWishHint": "Off by default. Have a think about who will see this first.",
+    "neverNotes": "The notes you write are never in the picture.",
+    "share": "Share this picture",
+    "working": "Drawing...",
+    "downloaded": "The picture has been downloaded to this device.",
+    "failed": "This device cannot share a picture. Press and hold the picture above to keep it.",
+    "longPress": "On an iPhone: press and hold the picture above, then choose Add to Photos."
+  },
+  "shareProgress": {
+    "heading": "How my practice is going",
+    "weeksLine": "Week {weeks}",
+    "jarLine": "{filled} jars filled, {inJar} marbles in the one I am filling now",
+    "weekLine": "Week {week}: {counts}",
+    "kindCount": "{label} {count}",
+    "cardFooter": "Clear Path",
+    "why": "This text is only numbers. Your wish is not in it, and neither is anything you wrote.",
+    "copy": "Copy this text",
+    "copied": "Copied. Paste it wherever you like.",
+    "copyFailed": "This device will not give us the clipboard. You can select the text above and copy it yourself.",
+    "anonymous": "No wish, no notes, not even a date."
+  },
+  "settings": {
+    "title": "Settings",
+    "lead": "Four things: sound, a copy of everything, restoring a copy, and deleting the lot.",
+    "loading": "Reading your settings...",
+    "sound": {
+      "title": "Sound",
+      "label": "Play a tone during the rehearsal",
+      "hint": "A very quiet tone at the end of each part. Off by default."
+    },
+    "export": {
+      "title": "Back up",
+      "body": "Save everything as one JSON file. This is the only backup there is: we hold no copy of it.",
+      "action": "Download a backup",
+      "done": "The backup has been downloaded. Put it somewhere you will find it."
+    },
+    "import": {
+      "title": "Restore",
+      "body": "Choose a backup you downloaded earlier. Restoring replaces what is on this device rather than merging into it.",
+      "action": "Choose a backup file",
+      "done": "Restored. {count} wishes are back.",
+      "donePartly": "Restored, but {dropped} records could not be read and were skipped.",
+      "error": {
+        "notJson": "That file is not JSON, so it cannot be read.",
+        "notOurs": "That file is not a Clear Path backup.",
+        "tooNew": "That backup is newer than this app. Update first, then restore."
+      }
+    },
+    "delete": {
+      "title": "Delete everything",
+      "body": "Your wish, your footprints and your settings, cleared from this device. We hold no copy, so this cannot be undone.",
+      "word": "delete",
+      "label": "Type {word} to confirm",
+      "hint": "The button below wakes up once it matches.",
+      "action": "Delete everything",
+      "done": "All cleared. Nothing of yours is left on this device."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "In one line: what you write has never left this device.",
+    "storedTitle": "What is stored",
+    "storedBody": "Your wish, the best outcome, the obstacle, your if-then line, each day marbles and the notes you write, plus one switch for sound.",
+    "whereTitle": "Where it is stored",
+    "whereBody": "In this browser localStorage, on this device. No account, no server, no database. Another device shows nothing, because it really is only here.",
+    "whereNote": "Which also means: clearing browser data, a private window, or a new phone, and it is gone. That is why the backup below matters.",
+    "notSentTitle": "What is never sent",
+    "notSentBody": "No third-party analytics, no advertising trackers, no cookie that identifies you. The fonts are served from our own site, not asked for from anyone else. Once the page has loaded, nothing else connects unless you press share yourself.",
+    "shareTitle": "When you press share",
+    "shareBody": "The jar picture is drawn in your own browser and handed to your phone own share sheet. Your wish is off by default and your notes are never in it. The progress text is only numbers. Neither passes through us.",
+    "safetyTitle": "About difficult words",
+    "safetyBody": "If what you write contains words that read as being about hurting yourself, a small card with a helpline appears. That check runs entirely in your browser: nothing is recorded, nothing is counted, nothing is sent, and the only thing that happens is the card.",
+    "backupTitle": "How to back up",
+    "backupBody": "On the Settings page press Download a backup and you get a JSON file. It is yours — keep it in your own cloud drive or on your computer. Use Restore on the same page when you move to a new device.",
+    "deleteTitle": "How to delete everything",
+    "deleteBody": "On the Settings page type the word in the Delete everything box and press the button. What is on this device is cleared at once, including the storage entry itself. We hold no copy, so there is nobody to email about it.",
+    "toSettings": "Go to Settings"
   }
 }

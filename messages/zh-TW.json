@@ -2,7 +2,8 @@
   "app": {
     "name": "顯化",
     "description": "用科學方法練習顯化：寫下願望、看見過程、記下今天的足跡。",
-    "notReady": "Coming soon"
+    "notReady": "Coming soon",
+    "tagline": "顯化是一種練習"
   },
   "nav": {
     "label": "主要導覽",
@@ -12,28 +13,69 @@
   },
   "footer": {
     "practice": "這是自我練習工具，不是心理治療",
-    "privacy": "你的資料只存在這台裝置上"
+    "privacy": "你的資料只存在這台裝置上",
+    "privacyLink": "隱私",
+    "settingsLink": "設定"
   },
   "today": {
     "title": "今天",
-    "lead": "先看一眼過程，再記下今天的一小步。",
+    "lead": "先看一眼你的如果…就…，再記下今天的一小步。",
+    "loading": "正在打開你的罐子…",
     "emptyTitle": "還沒有顯化",
     "emptyBody": "寫下一個願望、最好的結果、心裡會遇到的阻礙，和一句「如果…就…」。",
-    "emptyAction": "寫下第一個顯化"
+    "emptyAction": "寫下第一個顯化",
+    "planLabel": "你的如果…就…",
+    "obstacleLabel": "會擋住我的是：",
+    "record": "記下今天",
+    "recordAgain": "改一下今天",
+    "recordHint": "做了什麼就記什麼。今天沒做到也沒關係，罐子不會倒。",
+    "recordedToday": "今天記下了：{kinds}",
+    "rehearse": "開始三分鐘排練",
+    "pathTitle": "走過的日子",
+    "pathDay": "第 {day} / {total} 天",
+    "pathPast": "{total} 天走完了",
+    "pathLabel": "{total} 天的路，已經留下 {footprints} 個足跡",
+    "pathNote": "{footprints} 個足跡在後面。空著的日子就是空著，沒有別的意思。",
+    "jarLabel": "你的罐子，裡面有 {marbles} 顆彈珠，裝滿是 {capacity} 顆",
+    "jarCount": "{marbles} / {capacity} 顆彈珠",
+    "toShelf": "去罐子架看看"
   },
   "board": {
     "title": "顯化板",
     "lead": "板上大部分的位置，留給可以重複做的小行動。",
+    "loading": "正在打開顯化板…",
     "emptyTitle": "顯化板還是空的",
-    "emptyBody": "先放上三個可以重複做的小行動，再放一張結果的畫面。",
-    "emptyAction": "開始排顯化板"
+    "emptyBody": "先寫下一個顯化，這裡就會長出你的小行動和結果。",
+    "emptyAction": "寫下第一個顯化",
+    "wishLabel": "願望",
+    "processNote": "板上大部分的位置，留給<mark>可以重複做的小行動</mark>。",
+    "cueCaption": "如果——出現這個時機",
+    "actionCaption": "就——做這個小行動",
+    "footprintTile": "記下今天，放一顆彈珠",
+    "footprintCaption": "留一個足跡",
+    "obstacleLabel": "會擋住我的是",
+    "outcomeCaption": "結果的畫面只放一張。",
+    "toToday": "回到今天"
   },
   "jars": {
     "title": "罐子架",
-    "lead": "一個顯化是一個罐子，走過的日子就是裡面的足跡。",
+    "lead": "做了一點就放一顆彈珠。{capacity} 顆裝滿一罐，罐子滿了就上架。",
+    "loading": "正在打開罐子架…",
     "emptyTitle": "架上還沒有罐子",
     "emptyBody": "開始一個顯化，這裡就會出現第一個罐子。",
-    "emptyAction": "開一個新罐子"
+    "emptyAction": "開一個新罐子",
+    "jarLabel": "現在的罐子，裡面有 {marbles} 顆彈珠，裝滿是 {capacity} 顆",
+    "jarCount": "{marbles} / {capacity} 顆彈珠",
+    "weekLine": "第 {weeks} 週",
+    "filledTitle": "裝滿的罐子（{filled}）",
+    "filledJarLabel": "第 {index} 個裝滿的罐子，{capacity} 顆彈珠",
+    "filledNote": "滿了的罐子就放在這裡，不會再動。",
+    "firstJarNote": "第一罐還在裝，{capacity} 顆就滿了。",
+    "shareJarTitle": "分享我的罐子",
+    "shareProgressTitle": "分享我的進展",
+    "earlierTitle": "之前的顯化",
+    "earlierJarLabel": "之前顯化的罐子",
+    "earlierCount": "{marbles} 顆彈珠 · 裝滿 {filled} 罐"
   },
   "language": {
     "label": "語言",
@@ -118,5 +160,269 @@
       "buttonGhost": "改一下",
       "buttonDisabled": "還不能存"
     }
+  },
+  "home": {
+    "title": "顯化是一種練習",
+    "lead": "寫下你的願望，看一眼最好的結果，說出心裡那個會擋住你的東西，再給自己一句「如果…就…」。然後每天做一點點，放一顆彈珠進罐子裡。",
+    "cta": "開始我的顯化",
+    "ctaNote": "不用註冊，不用給 email。寫下來的東西只留在這台裝置上。",
+    "stepsTitle": "四個步驟",
+    "stepsLead": "一次把四件事寫完，順序就是方法本身。",
+    "steps": {
+      "wish": {
+        "label": "願望",
+        "body": "你真正想要的那件事，用一句話說完。"
+      },
+      "outcome": {
+        "label": "結果",
+        "body": "如果真的實現了，最好的樣子是什麼？讓自己看見那一刻。"
+      },
+      "obstacle": {
+        "label": "障礙",
+        "body": "心裡那個會擋住你的東西。不是世界的錯，是你自己那一塊。"
+      },
+      "plan": {
+        "label": "計畫",
+        "body": "一句話：「如果阻礙出現，我就做這個小行動。」"
+      }
+    },
+    "whyTitle": "為什麼不是魔法",
+    "whyLead": "這套做法來自心理學研究。三個研究，三件事，都可以自己去看原文。",
+    "research": {
+      "fantasy": {
+        "title": "只想像美好的結果，反而更沒力氣",
+        "body": "研究發現，把未來想得愈美好、愈真實的人，後來投入的努力比較少，實際的結果也比較差。想像本身會先給你一點「已經做到了」的感覺，然後把力氣花掉。所以這個 app 不會只讓你看結果的畫面。",
+        "cite": "Oettingen & Mayer (2002), Journal of Personality and Social Psychology 83(5), 1198–1212",
+        "href": "https://doi.org/10.1037/0022-3514.83.5.1198"
+      },
+      "ifThen": {
+        "title": "「如果…就…」這種句子真的會改變行為",
+        "body": "一份整合了 94 個獨立研究的分析顯示，把計畫寫成「如果遇到 X，我就做 Y」的人，後來真的去做的程度明顯高出一截（效果量 d = .65）。所以每一個結果的畫面後面，都要接一句如果…就…。",
+        "cite": "Gollwitzer & Sheeran (2006), Advances in Experimental Social Psychology 38, 69–119",
+        "href": "https://doi.org/10.1016/S0065-2601(06)38002-1"
+      },
+      "process": {
+        "title": "排練過程，比排練結果有用",
+        "body": "一組學生排練「我會怎麼坐下來讀書」，另一組排練「我拿到好成績的那一刻」。排練過程的那一組讀得更多，考得也更好。所以三分鐘排練裡，過程佔掉最多時間。",
+        "cite": "Pham & Taylor (1999), Personality and Social Psychology Bulletin 25(2), 250–260",
+        "href": "https://doi.org/10.1177/0146167299025002010"
+      }
+    },
+    "citeLink": "看這篇研究",
+    "previewTitle": "罐子和練習卡",
+    "previewLead": "每天做了一點，就放一顆彈珠。{capacity} 顆裝滿一罐，三罐剛好是 {days} 天。",
+    "previewJarLabel": "範例罐子，裡面有 {marbles} 顆彈珠",
+    "previewCardTitle": "練習卡長這樣",
+    "sample": {
+      "wish": "每天早上專心寫作三十分鐘",
+      "outcome": "寫完的那天早上，茶還是熱的",
+      "obstacle": "一坐下就想先看訊息",
+      "cue": "早上七點坐到桌前",
+      "action": "把手機放到另一個房間，先寫十分鐘"
+    },
+    "privacyTitle": "你的東西留在你這裡",
+    "privacyBody": "願望、足跡、照片都只存在這台裝置的瀏覽器裡。沒有帳號，沒有第三方追蹤，<mark>沒有一個字會傳到別的地方</mark>。",
+    "privacyLink": "看隱私說明",
+    "resumeTitle": "你已經在路上了",
+    "resumeBody": "第 {day} 天，罐子裡有 {marbles} 顆彈珠。",
+    "resumeAction": "回到今天"
+  },
+  "woop": {
+    "title": "寫下一個顯化",
+    "lead": "四個步驟，一次寫完。順序本身就是方法：先看見結果，再看見阻礙，最後給自己一句如果…就…。",
+    "ifThen": "如果{cue}，就{action}。",
+    "wish": {
+      "title": "願望",
+      "lead": "一件你真正想要、而且做得到的事。",
+      "label": "你的願望",
+      "hint": "一句話，用你自己的話說。",
+      "placeholder": "每天早上專心寫作三十分鐘"
+    },
+    "outcome": {
+      "title": "最好的結果",
+      "lead": "如果真的實現了，最好的那一刻是什麼樣子？",
+      "label": "最好的結果",
+      "hint": "寫看得見、摸得到的畫面，不用寫感想。",
+      "placeholder": "寫完的那天早上，茶還是熱的，我把稿子寄出去"
+    },
+    "obstacle": {
+      "title": "心裡的阻礙",
+      "lead": "現在寫下會擋住你的那個東西。這一步不能跳過：它是讓上面那個畫面變成行動的關鍵。",
+      "label": "會擋住我的是",
+      "hint": "你自己心裡的那一塊，不是別人或天氣。",
+      "placeholder": "一坐下就想先看訊息，一看就半小時過去"
+    },
+    "plan": {
+      "title": "如果…就…",
+      "lead": "把阻礙出現的時機，和你要做的小行動綁在一起。",
+      "cueLabel": "如果（什麼時候、在哪裡）",
+      "cueHint": "一個看得出來的時機：時間、地點，或剛做完的某件事。",
+      "cuePlaceholder": "早上七點坐到桌前",
+      "actionLabel": "就（做這個小行動）",
+      "actionHint": "小到今天很累也做得到。",
+      "actionPlaceholder": "把手機放到另一個房間，先寫十分鐘"
+    },
+    "save": "存下來，開始練習",
+    "saving": "正在存…",
+    "privateNote": "這五段話只會存在這台裝置上。",
+    "error": {
+      "wish": "先寫下你的願望",
+      "outcome": "寫一下最好的結果會是什麼樣子",
+      "obstacle": "寫下心裡那個會擋住你的東西",
+      "cue": "補上一個時機",
+      "action": "補上那個小行動",
+      "tooLong": "太長了，縮短一點",
+      "summary": "上面還有幾格空著，補完就可以存。"
+    }
+  },
+  "record": {
+    "title": "記下今天",
+    "kindsLabel": "今天做了什麼？",
+    "kindsHint": "一顆彈珠就是一件做過的事。可以選不只一個，也可以都不選。",
+    "kind": {
+      "step": {
+        "label": "做了那個小行動",
+        "hint": "如果…就…真的動了，不管做得多小。"
+      },
+      "rehearsal": {
+        "label": "排練了過程",
+        "hint": "花了三分鐘，在腦袋裡走過一遍。"
+      },
+      "adjust": {
+        "label": "阻礙出現，我調整了",
+        "hint": "擋住的東西來了，你換了方法或換了時機。"
+      }
+    },
+    "noteLabel": "想寫幾個字嗎？",
+    "noteHint": "可以不寫。寫了也只留在這台裝置上，沒有人看得到。",
+    "notePlaceholder": "今天只寫了十分鐘，但坐下來了。",
+    "save": "存下來",
+    "saving": "正在存…",
+    "cancel": "先不要"
+  },
+  "rehearsal": {
+    "title": "三分鐘排練",
+    "progress": "排練進度",
+    "stepOf": "第 {step} 段，共 {total} 段",
+    "start": "開始",
+    "pause": "暫停",
+    "next": "下一段",
+    "finish": "結束",
+    "again": "再排練一次",
+    "doneTitle": "排練完成",
+    "doneBody": "三分鐘走完了。今天的罐子裡放了一顆排練的彈珠。",
+    "doneRecorded": "今天的排練彈珠已經在罐子裡了。",
+    "wish": {
+      "title": "願望",
+      "prompt": "先把願望念一次，不用急。"
+    },
+    "outcome": {
+      "title": "最好的結果",
+      "prompt": "花四十五秒看見那個畫面：你在哪裡、看到什麼、手上在做什麼。只有這一段是結果。"
+    },
+    "obstacle": {
+      "title": "心裡的阻礙",
+      "prompt": "現在看向那個會擋住你的東西。它通常長什麼樣子？在什麼時候出現？"
+    },
+    "plan": {
+      "title": "如果…就…",
+      "prompt": "一分鐘，在腦袋裡走過一遍：阻礙出現的那一刻，你的手先做什麼？下一步是什麼？這一段是整個排練裡最重要的。"
+    },
+    "step": {
+      "title": "今天的時機",
+      "prompt": "最後二十秒：今天這個時機會在什麼時候出現？想像自己剛好在那裡。"
+    }
+  },
+  "safety": {
+    "title": "如果現在很難受",
+    "body": "這個 app 是自我練習的工具，不是心理治療，也沒有人在另一端看你寫的字。如果你想找人說話，下面的電話有人接。",
+    "roundTheClock": "24 小時",
+    "dismiss": "先收起來"
+  },
+  "shareJar": {
+    "brand": "Clear Path 顯化",
+    "headline": "我的罐子",
+    "why": "分享做過的事，比宣布接下來要做什麼有用。研究發現，先把計畫講出去，會先給自己一點「已經做到了」的感覺。所以這張圖只講你已經放進罐子裡的彈珠。",
+    "countLine": "{marbles} / {capacity} 顆彈珠",
+    "cardFooter": "顯化是一種練習，不是魔法",
+    "previewAlt": "要分享的圖片：一個裝著彈珠的罐子，和彈珠的數量",
+    "includeWish": "把願望也放進圖裡",
+    "includeWishHint": "預設不放。放進去之前想一下，這張圖會給誰看。",
+    "neverNotes": "你寫的足跡永遠不會出現在圖裡。",
+    "share": "分享這張圖",
+    "working": "正在畫…",
+    "downloaded": "圖片已經下載到這台裝置。",
+    "failed": "這台裝置沒辦法分享圖片。可以長按上面那張圖存起來。",
+    "longPress": "在 iPhone 上：長按上面那張圖，選「加入照片」。"
+  },
+  "shareProgress": {
+    "heading": "我的顯化練習",
+    "weeksLine": "第 {weeks} 週",
+    "jarLine": "裝滿 {filled} 罐，現在這一罐有 {inJar} 顆彈珠",
+    "weekLine": "第 {week} 週：{counts}",
+    "kindCount": "{label} {count}",
+    "cardFooter": "Clear Path 顯化",
+    "why": "這段文字只有數字，沒有你的願望，也沒有你寫的任何一句話。",
+    "copy": "複製這段文字",
+    "copied": "複製好了，可以貼到任何地方。",
+    "copyFailed": "這台裝置不讓我們用剪貼簿。你可以直接選取上面的文字複製。",
+    "anonymous": "裡面沒有願望、沒有足跡、連日期都沒有。"
+  },
+  "settings": {
+    "title": "設定",
+    "lead": "四件事：聲音、備份、還原，和把全部刪掉。",
+    "loading": "正在讀設定…",
+    "sound": {
+      "title": "聲音",
+      "label": "排練時播放提示音",
+      "hint": "每一段結束時一個很輕的聲音。預設是關的。"
+    },
+    "export": {
+      "title": "備份",
+      "body": "把全部的東西存成一個 JSON 檔。這是唯一的備份：我們這邊沒有任何一份副本。",
+      "action": "下載備份檔",
+      "done": "備份檔已經下載。放到你自己找得到的地方。"
+    },
+    "import": {
+      "title": "還原",
+      "body": "選一個之前下載的備份檔。還原會「取代」這台裝置上現在的東西，不是合併。",
+      "action": "選擇備份檔",
+      "done": "還原好了，{count} 個顯化回來了。",
+      "donePartly": "還原好了，但有 {dropped} 筆讀不出來，已經跳過。",
+      "error": {
+        "notJson": "這個檔案不是 JSON，沒辦法讀。",
+        "notOurs": "這個檔案不是 Clear Path 的備份檔。",
+        "tooNew": "這個備份檔比現在的版本新，請先更新再還原。"
+      }
+    },
+    "delete": {
+      "title": "刪除全部",
+      "body": "願望、足跡、設定，全部從這台裝置上清掉。我們沒有副本，所以這件事沒辦法還原。",
+      "word": "刪除",
+      "label": "請輸入「{word}」",
+      "hint": "打對了下面的按鈕才會亮起來。",
+      "action": "刪除全部",
+      "done": "都清掉了。這台裝置上已經沒有你的東西。"
+    }
+  },
+  "privacy": {
+    "title": "隱私",
+    "lead": "一句話：你寫的東西沒有離開過這台裝置。",
+    "storedTitle": "存了什麼",
+    "storedBody": "你的願望、最好的結果、心裡的阻礙、如果…就…、每天的彈珠和你寫的足跡，還有一個「聲音開關」。",
+    "whereTitle": "存在哪裡",
+    "whereBody": "存在這個瀏覽器的 localStorage 裡，就在這台裝置上。沒有帳號，沒有伺服器，沒有資料庫。換一台裝置就看不到，因為它真的只在這裡。",
+    "whereNote": "這也表示：清掉瀏覽器資料、用無痕視窗、或換手機，東西就不見了。所以下面那個備份很重要。",
+    "notSentTitle": "沒有送出去的東西",
+    "notSentBody": "沒有第三方分析工具，沒有廣告追蹤，沒有 cookie 用來認人。字型是我們自己放的，不會向別人要。頁面載入後，除了你自己按下分享以外，不會再有任何連線。",
+    "shareTitle": "按下分享的時候",
+    "shareBody": "罐子的圖片是在你的瀏覽器裡畫出來的，然後交給手機自己的分享選單。願望預設不放進圖裡，足跡永遠不會放進去。進展文字只有數字。這兩件事都沒有經過我們。",
+    "safetyTitle": "關於難受的字",
+    "safetyBody": "如果你寫的字裡出現像是在講傷害自己的詞，畫面上會出現一張有求助電話的小卡。這個比對完全在你的瀏覽器裡跑：沒有記錄、沒有計次、沒有傳出去，唯一的結果就是那張卡出現。",
+    "backupTitle": "怎麼備份",
+    "backupBody": "到設定頁按「下載備份檔」，會得到一個 JSON 檔。那是你的東西，放在你自己的雲端硬碟或電腦都可以。要換裝置的時候用同一頁的「還原」讀回來。",
+    "deleteTitle": "怎麼全部刪掉",
+    "deleteBody": "到設定頁，在「刪除全部」那一格輸入「刪除」，按下按鈕。這台裝置上的東西會立刻清掉，連那個儲存位置本身都會移除。我們這邊沒有副本，所以不用寄信給任何人。",
+    "toSettings": "去設定頁"
   }
 }

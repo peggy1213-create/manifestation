@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import type { Locale } from '@/i18n/routing';
@@ -21,7 +22,7 @@ export async function AppShell({
   const app = await getTranslations('app');
 
   const tabs: readonly Tab[] = [
-    { href: `/${locale}/`, label: t('today') },
+    { href: `/${locale}/today/`, label: t('today') },
     { href: `/${locale}/board/`, label: t('board') },
     { href: `/${locale}/jars/`, label: t('jars') },
   ];
@@ -29,7 +30,18 @@ export async function AppShell({
   return (
     <div className="flex min-h-screen flex-col">
       <header className="mx-auto flex w-full max-w-xl items-center justify-between gap-4 px-5 pt-5">
-        <span className="text-terracotta text-lg font-bold">{app('name')}</span>
+        {/* The name is the way back to the home page, which is also where the
+            research notes are: anyone can get from the practice to the reason
+            for it in one tap.
+
+            terracotta-strong, not terracotta: as a link this is 18px bold,
+            just under the size WCAG counts as large text, and plain terracotta
+            reaches only 3.5:1 on paper. No aria-label either — the site name
+            is the link's name, and an aria-label of 首頁 over visible text of
+            顯化 is a name a voice user cannot say. */}
+        <Link href={`/${locale}/`} className="text-terracotta-strong text-lg font-bold">
+          {app('name')}
+        </Link>
         <LanguageSwitcher current={locale} />
       </header>
 
@@ -40,6 +52,14 @@ export async function AppShell({
       <footer className="mx-auto w-full max-w-xl px-5 pb-28">
         <p className="border-kraft/50 text-ink/70 border-t pt-4 text-sm">{footer('practice')}</p>
         <p className="text-ink/70 text-sm">{footer('privacy')}</p>
+        <p className="mt-2 flex gap-4 text-sm">
+          <Link href={`/${locale}/privacy/`} className="text-terracotta-strong underline">
+            {footer('privacyLink')}
+          </Link>
+          <Link href={`/${locale}/settings/`} className="text-terracotta-strong underline">
+            {footer('settingsLink')}
+          </Link>
+        </p>
       </footer>
 
       <BottomTabs tabs={tabs} label={t('label')} locale={locale} />

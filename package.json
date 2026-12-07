@@ -18,7 +18,8 @@
     "e2e": "playwright test",
     "preview": "pnpm build && wrangler dev",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "next": "15.5.29",
@@ -27,15 +28,19 @@
     "react-dom": "19.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "3.2.0",
     "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "22.10.5",
     "@types/react": "19.0.7",
     "@types/react-dom": "19.0.3",
+    "axe-core": "^4.14.1",
+    "chrome-launcher": "^1.2.3",
     "eslint": "9.18.0",
     "eslint-config-next": "15.5.29",
     "eslint-config-prettier": "9.1.0",
+    "lighthouse": "^13.7.0",
     "prettier": "3.4.2",
     "subset-font": "^2.10.0",
     "tailwindcss": "4.3.5",

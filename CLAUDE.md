@@ -39,12 +39,25 @@ The repo is currently ONE Next.js app at the root, exported as static files
 
 - `src/app/[locale]`, `src/components`, `src/core`, `src/storage`, `src/i18n`, `messages/`,
   `content/`, `docs/`. Both locale trees are written out at build time.
+- Routes, both trees: `/` (what the practice is, the four steps, the research notes),
+  `/new/` (write a 顯化), `/today/`, `/board/`, `/jars/`, `/privacy/`, `/settings/`, and
+  `/styleguide/`, which is not linked from the app.
 - No server runtime, so there is no D1, no R2, no OAuth and no API route. What a person
   writes stays in their browser (`src/storage`, localStorage).
 - Deployed by Cloudflare's Git integration (Workers Builds): `main` is production, every
   other branch and PR gets its own preview URL. No Cloudflare API token in GitHub.
   Setup steps: `docs/cloudflare-setup.md`.
 - GitHub Actions runs lint, typecheck, test and build only.
+
+### The jar
+
+A marble is one thing someone did today, and there are three kinds, one per repeatable
+move: `step` (the if-then plan fired), `rehearsal` (the three-minute session) and `adjust`
+(the obstacle turned up and the plan changed). A day can hold one of each and none is
+required. A jar holds 22 marbles — about three weeks — so three full jars is the 66-day
+path; a jar you can actually fill is the point of the metaphor. `src/core/jar.ts` owns the
+counts, `src/core/jar-layout.ts` owns where each marble sits, and the layout is shared by
+the SVG jar on screen and the 1080×1350 canvas picture for sharing so the two cannot drift.
 
 The "Stack" section below is the target the app grows into. Moving there means adding
 `main` to `wrangler.jsonc`, switching to `@opennextjs/cloudflare` and dropping
@@ -105,10 +118,21 @@ code: `packages/*`, Drizzle, D1 and the OAuth flow do not exist yet.
 ## Commands
 
 - pnpm dev | pnpm build | pnpm test | pnpm lint | pnpm typecheck | pnpm e2e
+- pnpm check:copy (banned words and key parity across locales)
 - pnpm preview (builds ./out and serves it with wrangler, as Cloudflare will)
+- pnpm lighthouse (mobile, against a running preview: `pnpm lighthouse http://127.0.0.1:8787`).
+  Run it against the preview, never `next dev`: the dev server ships unminified bundles and
+  a score from it means nothing.
 - Deploys happen on Cloudflare's side, from git. There is no `pnpm deploy`.
 
 ## Done means
 
 Build, lint, typecheck and tests pass; `pnpm preview` serves it the way Cloudflare will;
 no console errors; every string present in both locales; works in light and dark at 375px.
+`pnpm e2e` covers the whole loop and runs axe on every page in both locales and both colour
+schemes; `pnpm lighthouse` reaches 90 on every category on mobile.
+
+Two traps this design keeps setting, both caught by the axe run rather than by eye:
+terracotta-strong as *text* does not reach AA on paper-2, so a link inside a Card is ink
+with an underline; and plain terracotta as text only passes as large text, so anything
+under about 19px uses terracotta-strong.

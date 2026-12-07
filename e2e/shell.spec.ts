@@ -7,7 +7,7 @@ const footer = {
 };
 
 test('the bottom tab bar reaches all three places and marks where you are', async ({ page }) => {
-  await page.goto('/zh-TW/');
+  await page.goto('/zh-TW/today/');
   const tabs = page.getByRole('navigation', { name: '主要導覽' });
 
   await expect(tabs.getByRole('link', { name: '今天' })).toHaveAttribute('aria-current', 'page');
@@ -27,7 +27,7 @@ test('the bottom tab bar reaches all three places and marks where you are', asyn
 
 for (const [locale, lines] of Object.entries(footer)) {
   test(`the footer lines are on every page (${locale})`, async ({ page }) => {
-    for (const path of ['', 'board/', 'jars/']) {
+    for (const path of ['', 'today/', 'board/', 'jars/', 'new/', 'privacy/', 'settings/']) {
       await page.goto(`/${locale}/${path}`);
       for (const line of lines) {
         await expect(page.getByText(line, { exact: true })).toBeVisible();
@@ -39,7 +39,7 @@ for (const [locale, lines] of Object.entries(footer)) {
 test('every tab target is at least 44px tall and the page never scrolls sideways', async ({
   page,
 }) => {
-  await page.goto('/zh-TW/');
+  await page.goto('/zh-TW/today/');
 
   for (const link of await page
     .getByRole('navigation', { name: '主要導覽' })
