@@ -26,3 +26,6 @@ test-results/
 # misc
 .DS_Store
 *.pem
+
+# Written by scripts/lighthouse.mjs
+lighthouse-report.json

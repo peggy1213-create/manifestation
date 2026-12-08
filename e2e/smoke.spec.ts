@@ -1,12 +1,14 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/zh-TW/', lang: 'zh-TW', headline: '今天' },
-  { path: '/en/', lang: 'en', headline: 'Today' },
+  { path: '/zh-TW/', lang: 'zh-TW', headline: '顯化是一種練習' },
+  { path: '/en/', lang: 'en', headline: 'A practice, not a wish you send out' },
+  { path: '/zh-TW/today/', lang: 'zh-TW', headline: '今天' },
+  { path: '/en/today/', lang: 'en', headline: 'Today' },
 ];
 
 for (const { path, lang, headline } of pages) {
-  test(`${lang} today page renders`, async ({ page }) => {
+  test(`${path} renders`, async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
@@ -33,8 +35,12 @@ test('the language switcher moves between the two trees', async ({ page }) => {
 // On the home page a switcher that keeps your place and one that always goes
 // back to the start look identical, which is how the second shipped.
 for (const [path, English, Chinese] of [
+  ['today/', '/en/today/', '/zh-TW/today/'],
   ['board/', '/en/board/', '/zh-TW/board/'],
   ['jars/', '/en/jars/', '/zh-TW/jars/'],
+  ['new/', '/en/new/', '/zh-TW/new/'],
+  ['privacy/', '/en/privacy/', '/zh-TW/privacy/'],
+  ['settings/', '/en/settings/', '/zh-TW/settings/'],
   ['styleguide/', '/en/styleguide/', '/zh-TW/styleguide/'],
 ] as const) {
   test(`the switcher keeps your place on ${path}`, async ({ page }) => {

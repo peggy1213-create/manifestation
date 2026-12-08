@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { PracticeProvider } from '@/components/practice/provider';
 import { AppShell } from '@/components/shell/app-shell';
 import { ViewerTimeZone } from '@/components/viewer-time-zone';
 import { isLocale, locales } from '@/i18n/routing';
@@ -58,7 +59,11 @@ export default async function LocaleLayout({
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
           <ViewerTimeZone locale={locale}>
-            <AppShell locale={locale}>{children}</AppShell>
+            {/* Inside ViewerTimeZone: the practice needs the reader's own
+                calendar day to know which day a marble belongs to. */}
+            <PracticeProvider>
+              <AppShell locale={locale}>{children}</AppShell>
+            </PracticeProvider>
           </ViewerTimeZone>
         </NextIntlClientProvider>
       </body>

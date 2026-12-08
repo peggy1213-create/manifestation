@@ -28,8 +28,14 @@ function manifestation(id: string, userId: string): Manifestation {
   };
 }
 
-function checkin(id: string, userId: string, manifestationId: string, date: string): Checkin {
-  return { id, userId, manifestationId, date, note: '走了十分鐘' };
+function checkin(
+  id: string,
+  userId: string,
+  manifestationId: string,
+  date: string,
+  kind: Checkin['kind'] = 'step',
+): Checkin {
+  return { id, userId, manifestationId, date, kind, note: '走了十分鐘' };
 }
 
 const stores: ReadonlyArray<[string, () => ClearPathStore]> = [
@@ -113,6 +119,103 @@ describe.each(stores)('%s', (_name, create) => {
       expect(await store.getManifestation('user-a', 'm1')).not.toBeNull();
       expect(await store.listCheckins('user-a', 'm1')).toHaveLength(1);
     });
+
+    it('cannot take a marble back out of it', async () => {
+      await store.removeCheckin('user-b', 'c1');
+      expect(await store.listCheckins('user-a', 'm1')).toHaveLength(1);
+    });
+
+    it('cannot export it', async () => {
+      const backup = await store.exportAll('user-b');
+      expect(backup.manifestations).toEqual([]);
+      expect(backup.checkins).toEqual([]);
+    });
+
+    it('cannot delete it by deleting their own everything', async () => {
+      await store.deleteEverything('user-b');
+      expect(await store.getManifestation('user-a', 'm1')).not.toBeNull();
+      expect(await store.listCheckins('user-a', 'm1')).toHaveLength(1);
+    });
+
+    it('cannot overwrite it by importing over the top', async () => {
+      await store.importAll('user-b', {
+        app: 'clearpath',
+        version: 1,
+        exportedAt: '2026-12-07T00:00:00.000Z',
+        manifestations: [manifestation('m9', 'user-b')],
+        checkins: [],
+        settings: { soundOn: false },
+      });
+      expect(await store.getManifestation('user-a', 'm1')).not.toBeNull();
+      expect(await store.listCheckins('user-a', 'm1')).toHaveLength(1);
+    });
+  });
+
+  describe('marbles', () => {
+    it('holds one marble per kind on the same day', async () => {
+      await store.recordCheckin(checkin('c1', 'user-a', 'm1', '2026-12-01', 'step'));
+      await store.recordCheckin(checkin('c2', 'user-a', 'm1', '2026-12-01', 'rehearsal'));
+      const marbles = await store.listCheckins('user-a', 'm1');
+      expect(marbles.map((record) => record.kind)).toEqual(['rehearsal', 'step']);
+    });
+
+    it('takes one back out without touching the others', async () => {
+      await store.recordCheckin(checkin('c1', 'user-a', 'm1', '2026-12-01', 'step'));
+      await store.recordCheckin(checkin('c2', 'user-a', 'm1', '2026-12-01', 'rehearsal'));
+      await store.removeCheckin('user-a', 'c1');
+      expect((await store.listCheckins('user-a', 'm1')).map((r) => r.id)).toEqual(['c2']);
+    });
+  });
+
+  describe('settings', () => {
+    it('starts with sound off', async () => {
+      expect(await store.readSettings('user-a')).toEqual({ soundOn: false });
+    });
+
+    it('remembers a change', async () => {
+      await store.saveSettings('user-a', { soundOn: true });
+      expect(await store.readSettings('user-a')).toEqual({ soundOn: true });
+    });
+  });
+
+  describe('export, import, delete everything', () => {
+    beforeEach(async () => {
+      await store.saveManifestation(manifestation('m1', 'user-a'));
+      await store.recordCheckin(checkin('c1', 'user-a', 'm1', '2026-12-01', 'step'));
+      await store.saveSettings('user-a', { soundOn: true });
+    });
+
+    it('exports a backup that says what it is', async () => {
+      const backup = await store.exportAll('user-a');
+      expect(backup.app).toBe('clearpath');
+      expect(backup.version).toBe(1);
+      expect(backup.manifestations).toHaveLength(1);
+      expect(backup.checkins).toHaveLength(1);
+      expect(backup.settings).toEqual({ soundOn: true });
+    });
+
+    it('restores a backup onto an empty device', async () => {
+      const backup = await store.exportAll('user-a');
+      const fresh = create();
+      await fresh.importAll('user-a', backup);
+      expect(await fresh.getManifestation('user-a', 'm1')).not.toBeNull();
+      expect(await fresh.listCheckins('user-a', 'm1')).toHaveLength(1);
+      expect(await fresh.readSettings('user-a')).toEqual({ soundOn: true });
+    });
+
+    it('replaces what is on the device rather than merging into it', async () => {
+      const backup = await store.exportAll('user-a');
+      await store.saveManifestation(manifestation('m2', 'user-a'));
+      await store.importAll('user-a', backup);
+      expect((await store.listManifestations('user-a')).map((r) => r.id)).toEqual(['m1']);
+    });
+
+    it('leaves nothing behind when everything is deleted', async () => {
+      await store.deleteEverything('user-a');
+      expect(await store.listManifestations('user-a')).toEqual([]);
+      expect(await store.listCheckins('user-a', 'm1')).toEqual([]);
+      expect(await store.readSettings('user-a')).toEqual({ soundOn: false });
+    });
   });
 });
 
@@ -135,5 +238,20 @@ describe('local store', () => {
     const storage = fakeStorage();
     await createLocalStore(storage).saveManifestation(manifestation('m1', 'user-a'));
     expect(await createLocalStore(storage).getManifestation('user-a', 'm1')).not.toBeNull();
+  });
+
+  it('removes its own key once the last record is deleted', async () => {
+    // 刪除全部 should leave no trace of the practice in the browser, not an
+    // empty shell of it: someone who deletes everything and opens devtools
+    // should find nothing of ours there.
+    const storage = fakeStorage();
+    const store = createLocalStore(storage);
+    await store.saveManifestation(manifestation('m1', 'user-a'));
+    await store.recordCheckin(checkin('c1', 'user-a', 'm1', '2026-12-01'));
+    await store.saveSettings('user-a', { soundOn: true });
+
+    await store.deleteEverything('user-a');
+
+    expect(storage.getItem('clearpath/v1')).toBeNull();
   });
 });
